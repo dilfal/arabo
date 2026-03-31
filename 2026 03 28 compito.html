@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القراءة والكتابة — تمارين اللغة العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1a1612;--ink-light:#5c4f3c;--ink-faint:#8a7f6f;
+  --gold:#b8862d;--gold-light:#e8cf8a;--gold-pale:#fdf5e3;
+  --navy:#1b2a4a;--navy-light:#2d4373;
+  --teal:#1a6b5a;--teal-light:#e6f5f0;
+  --rose:#a03040;--rose-light:#fceef0;
+  --border:#d5cfc3;--bg-alt:#f7f4ee;--cream:#fffdf7;
+}
+@page{size:A4 portrait;margin:16mm 14mm 18mm 14mm}
+html{scroll-behavior:smooth}
+body{font-family:'Amiri',serif;color:var(--ink);line-height:1.8;background:#faf6ef;-webkit-font-smoothing:antialiased}
+
+/* ── Print bar ── */
+.pbar{position:sticky;top:0;z-index:100;background:var(--navy);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px}
+.pbar span{font-family:'Lora',serif;color:rgba(255,255,255,.7);font-size:.85rem}
+.pbtn{background:var(--gold);color:white;border:none;padding:8px 28px;border-radius:8px;font-family:'Lora',serif;font-size:.85rem;font-weight:600;cursor:pointer}
+.pbtn:hover{background:#d4a33a}
+
+/* ── Page ── */
+.pg{width:210mm;min-height:297mm;margin:0 auto;padding:12mm 11mm 14mm;background:white;position:relative}
+@media screen{.pg{margin:20px auto;box-shadow:0 2px 24px rgba(0,0,0,.08);border-radius:4px}}
+
+/* ── Page header ── */
+.ph{display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid var(--navy);padding-bottom:6px;margin-bottom:8mm}
+.ph .ta{font-family:'Scheherazade New',serif;font-size:1.15rem;font-weight:700;color:var(--navy)}
+.ph .ti{font-family:'Lora',serif;font-size:.65rem;color:var(--ink-light);direction:ltr}
+.ph .pn{width:26px;height:26px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:.7rem;font-weight:700;flex-shrink:0}
+
+/* ── Section title ── */
+.st{display:flex;align-items:center;gap:8px;margin-bottom:5mm;padding-bottom:3px;border-bottom:1.5px solid var(--border)}
+.sn{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:white;flex-shrink:0}
+.st h2{font-family:'Scheherazade New',serif;font-size:1.05rem;font-weight:700;line-height:1.4}
+.st .sb{font-family:'Lora',serif;font-size:.65rem;color:var(--ink-light);direction:ltr;display:block}
+
+/* ── Instruction ── */
+.ins{border-right:3px solid var(--gold);padding:5px 12px;margin-bottom:4mm;font-size:.9rem;line-height:1.9}
+.ins .it{font-family:'Lora',serif;font-size:.72rem;color:var(--ink-light);direction:ltr;display:block;margin-top:1px}
+
+/* ── Transliteration (ALA-LC) ── */
+.tr{font-family:'Lora',serif;font-style:italic;font-size:.62rem;color:var(--ink-faint);direction:ltr;display:block;text-align:center;line-height:1.3}
+.tr-inline{font-family:'Lora',serif;font-style:italic;font-size:.68rem;color:var(--ink-faint);direction:ltr}
+.trad{font-family:'Lora',serif;font-size:.6rem;color:var(--ink-light);direction:ltr;display:block;text-align:center}
+
+/* ── Theory text ── */
+.theory{font-family:'Lora',serif;font-size:.78rem;direction:ltr;text-align:left;line-height:1.7;color:var(--ink);margin-bottom:4mm}
+.theory strong{color:var(--navy)}
+.theory .ar-inline{font-family:'Scheherazade New',serif;font-size:1.1rem;color:var(--navy);direction:rtl;display:inline}
+.theory .tr-sm{font-style:italic;color:var(--ink-faint);font-size:.72rem}
+
+/* ── Theory table ── */
+.ttbl{width:100%;border-collapse:collapse;margin-bottom:4mm;font-size:.78rem}
+.ttbl th{padding:2.5mm 2mm;text-align:center;font-weight:700;color:white;font-family:'Lora',serif;font-size:.7rem}
+.ttbl td{padding:2.5mm 3mm;text-align:center;border:1px solid var(--border);vertical-align:middle}
+.ttbl td.ar-cell{font-family:'Scheherazade New',serif;font-size:1.1rem;color:var(--navy);direction:rtl}
+.ttbl td.tr-cell{font-family:'Lora',serif;font-style:italic;font-size:.68rem;color:var(--ink-faint);direction:ltr}
+.ttbl td.it-cell{font-family:'Lora',serif;font-size:.68rem;color:var(--ink-light);direction:ltr}
+.ttbl tr:nth-child(even) td{background:#faf8f3}
+
+/* ── Theory example box ── */
+.ex-box{background:var(--gold-pale);border:1px solid var(--gold);border-radius:6px;padding:3mm 4mm;margin-bottom:3mm;direction:ltr;text-align:left}
+.ex-box .ar-line{font-family:'Scheherazade New',serif;font-size:1.15rem;color:var(--navy);direction:rtl;text-align:right;display:block}
+.ex-box .tr-line{font-family:'Lora',serif;font-style:italic;font-size:.7rem;color:var(--ink-faint);display:block}
+.ex-box .it-line{font-family:'Lora',serif;font-size:.72rem;color:var(--ink-light);display:block}
+
+/* ── Theory note ── */
+.note{background:#eef6f3;border-right:3px solid var(--teal);padding:3mm 4mm;border-radius:0 6px 6px 0;margin-bottom:4mm;font-family:'Lora',serif;font-size:.72rem;direction:ltr;text-align:left;color:var(--ink)}
+.note strong{color:var(--teal)}
+
+/* ── Sun/Moon letter grid ── */
+.letter-grid{display:flex;flex-wrap:wrap;gap:1.5mm;justify-content:center;margin-bottom:3mm}
+.lg-item{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Scheherazade New',serif;font-size:.9rem;color:white}
+.lg-item.sun{background:#d4940a}
+.lg-item.moon{background:var(--navy)}
+
+/* ── Word tiles ── */
+.words{display:flex;flex-wrap:wrap;gap:2.5mm;justify-content:center;margin-bottom:4mm}
+.w{border:1.2px solid var(--border);border-radius:5px;padding:2mm 3mm;text-align:center;min-width:22mm;background:white}
+.w .ar{font-family:'Scheherazade New',serif;font-size:1.15rem;color:var(--navy);display:block;line-height:1.3}
+.w .tr{font-size:.55rem}
+.w .it{font-family:'Lora',serif;font-size:.5rem;color:var(--ink-light);direction:ltr}
+
+/* ── Classification table ── */
+.ctbl{width:100%;border-collapse:collapse;margin-bottom:5mm}
+.ctbl th{padding:2.5mm 2mm;text-align:center;font-weight:700;font-size:.85rem;color:white}
+.ctbl th .en{font-family:'Lora',serif;font-size:.5rem;display:block;opacity:.85;direction:ltr}
+.ctbl td{padding:3.5mm 2mm;text-align:center;border:1px solid var(--border);min-height:9mm;font-family:'Scheherazade New',serif;font-size:.95rem}
+.ctbl tr:nth-child(even) td{background:#faf8f3}
+
+/* ── Transform rows ── */
+.trows{margin-bottom:4mm}
+.trow{display:flex;align-items:center;gap:2.5mm;padding:2mm 3mm;border-bottom:1px solid #eee}
+.trow:last-child{border-bottom:none}
+.trow.exr{background:var(--gold-pale);border-radius:5px;border:1px solid var(--gold);margin-bottom:1.5mm}
+.trow .from,.trow .to{font-family:'Scheherazade New',serif;font-size:1.05rem;flex:1}
+.trow .arr{color:var(--gold);font-size:1rem;flex-shrink:0;direction:ltr}
+.trow .to .bl{display:inline-block;min-width:22mm;border-bottom:1.5px dashed var(--gold)}
+.trow .gl{font-family:'Lora',serif;font-size:.55rem;color:var(--ink-light);direction:ltr;min-width:28mm;text-align:left}
+.trow .trl{font-family:'Lora',serif;font-style:italic;font-size:.5rem;color:var(--ink-faint);direction:ltr;min-width:22mm;text-align:left}
+
+/* ── Chips ── */
+.chips{display:flex;flex-wrap:wrap;gap:2mm;justify-content:center;margin-bottom:3.5mm}
+.ch{border:1.5px solid;border-radius:18px;padding:1.5mm 3.5mm;text-align:center}
+.ch .ar{font-family:'Scheherazade New',serif;font-size:.95rem;font-weight:700}
+.ch .lb{font-family:'Lora',serif;font-size:.45rem;display:block;direction:ltr}
+.ch .tr{font-size:.42rem;margin-top:0}
+.ch.na{border-color:var(--navy);color:var(--navy)}
+.ch.go{border-color:var(--gold);color:#8a6a1e}
+.ch.te{border-color:var(--teal);color:var(--teal)}
+.ch.ro{border-color:var(--rose);color:var(--rose)}
+
+/* ── Fill rows ── */
+.frows{margin-bottom:4mm}
+.fr{display:flex;align-items:center;gap:2.5mm;padding:2mm 3mm;border-bottom:1px solid #eee}
+.fr:last-child{border-bottom:none}
+.fnum{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:700;font-size:.65rem;color:white;flex-shrink:0}
+.fsen{font-family:'Scheherazade New',serif;font-size:1rem;flex:1}
+.fsen .bl{display:inline-block;min-width:20mm;border-bottom:1.5px dashed var(--gold);margin:0 1.5mm}
+.fgl{font-family:'Lora',serif;font-size:.55rem;color:var(--ink-light);direction:ltr;min-width:26mm;text-align:left}
+.ftrl{font-family:'Lora',serif;font-style:italic;font-size:.48rem;color:var(--ink-faint);direction:ltr;min-width:24mm;text-align:left}
+
+/* ── Lam grid ── */
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-bottom:4mm}
+.lc{border:1.2px solid var(--border);border-radius:5px;padding:2.5mm 2mm 2mm;text-align:center}
+.lc .em{font-size:1.4rem;display:block;margin-bottom:1mm}
+.lc .ar{font-family:'Scheherazade New',serif;font-size:1.05rem;color:var(--navy);display:block}
+.lc .tr{font-size:.5rem}
+.lc .it{font-family:'Lora',serif;font-size:.5rem;color:var(--ink-light);display:block;direction:ltr;margin-bottom:1.5mm}
+.lc .opts{display:flex;gap:1.5mm;justify-content:center}
+.lc .opt{padding:.8mm 2.5mm;border-radius:10px;font-family:'Lora',serif;font-size:.5rem;font-weight:600;border:1.2px solid}
+.lc .opt.s{border-color:#d4940a;color:#8a6a1e}
+.lc .opt.m{border-color:var(--navy);color:var(--navy)}
+
+/* ── Word bank ── */
+.wbank{display:flex;flex-wrap:wrap;gap:2mm;justify-content:center;padding:2.5mm;border:1.5px dashed var(--gold);border-radius:5px;margin-bottom:3.5mm}
+.wb{border:1.2px solid var(--gold);border-radius:4px;padding:1.5mm 3mm;text-align:center;font-family:'Scheherazade New',serif;font-size:.9rem;color:var(--navy)}
+.wb .sm{font-family:'Lora',serif;font-size:.42rem;color:var(--ink-light);display:block;direction:ltr}
+.wb .tr{font-size:.42rem}
+
+/* ── Match ── */
+.match{display:flex;gap:6mm;margin-bottom:4mm}
+.mcol{flex:1;display:flex;flex-direction:column;gap:2mm}
+.mct{text-align:center;font-family:'Lora',serif;font-size:.55rem;color:var(--ink-light);direction:ltr;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1mm}
+.mi{padding:2mm 2.5mm;border-radius:5px;text-align:center;border:1.5px solid;font-family:'Scheherazade New',serif;font-size:.95rem}
+.mi.d{border-color:var(--teal);color:var(--teal)}
+.mi.n{border-color:var(--rose);color:var(--rose)}
+.mi .sm{font-family:'Lora',serif;font-size:.45rem;color:var(--ink-light);direction:ltr;display:block}
+.mi .tr{font-size:.42rem;color:var(--ink-faint)}
+
+/* ── Golden rule ── */
+.gr{display:flex;align-items:center;gap:3mm;margin:4mm 0}
+.gr::before,.gr::after{content:'';flex:1;height:.5px;background:var(--gold)}
+.gr span{color:var(--gold);font-size:.65rem}
+
+/* ── Cover ── */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cover .bism{font-family:'Scheherazade New',serif;font-size:1.1rem;color:var(--gold);margin-bottom:18mm}
+.cover h1{font-family:'Scheherazade New',serif;font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3mm}
+.cover .h1tr{font-family:'Lora',serif;font-style:italic;font-size:.85rem;color:var(--ink-faint);direction:ltr;margin-bottom:2mm}
+.cover .sub{font-family:'Lora',serif;font-size:.9rem;color:var(--ink-light);direction:ltr;margin-bottom:6mm}
+.cover .line{width:50mm;height:2px;background:var(--gold);margin:0 auto 6mm;position:relative}
+.cover .line::before{content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:.75rem;background:white;padding:0 3mm}
+.cover .author{font-family:'Scheherazade New',serif;font-size:1rem;color:var(--ink)}
+.cover .nf{margin-top:20mm;border-bottom:1.5px solid var(--border);width:65mm;padding-bottom:2mm;font-family:'Lora',serif;font-size:.75rem;color:var(--ink-light);direction:ltr}
+.cover .df{margin-top:3mm;border-bottom:1.5px solid var(--border);width:45mm;padding-bottom:2mm;font-family:'Lora',serif;font-size:.75rem;color:var(--ink-light);direction:ltr}
+
+.no-break{page-break-inside:avoid}
+
+@media print{
+  body{background:white}
+  .pbar{display:none!important}
+  .pg{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;border-radius:0;page-break-after:always}
+  .pg:last-child{page-break-after:avoid}
+  .no-break{page-break-inside:avoid}
+}
+@media screen and (max-width:220mm){
+  .pg{width:100%;min-height:auto;padding:5mm 4mm}
+  .lgrid{grid-template-columns:repeat(2,1fr)}
+  .match{flex-direction:column;gap:2mm}
+  .fgl,.ftrl,.trow .gl,.trow .trl{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <span>Anteprima A4 — Traslitterazione ALA-LC</span>
+  <button class="pbtn" onclick="window.print()">🖨️ Stampa</button>
+</div>
+
+<!-- ═══════ COVER ═══════ -->
+<div class="pg cover">
+  <div class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+  <h1>القِرَاءَةُ وَالكِتَابَةُ</h1>
+  <div class="h1tr">al-qirāʾatu wa-al-kitābatu</div>
+  <div class="sub">La lettura e la scrittura — Esercizi di lingua araba</div>
+  <div class="line"></div>
+  <div class="author">عَبْدُ اللهِ الحَرْبِيّ</div>
+  <div style="font-family:'Lora',serif;font-size:.7rem;color:var(--ink-faint);direction:ltr;margin-top:2mm">ʻAbdu Allāhi al-Ḥarbī</div>
+  <div class="nf">Nome e cognome: ___________________________</div>
+  <div class="df">Data: _______________</div>
+</div>
+
+<!-- ═══════ THEORY 1: MUFRAD, MUTHANNĀ, JAMʻ ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">المُفْرَدُ وَالمُثَنَّى وَالجَمْعُ</span><br><span class="ti">al-mufradu wa-al-muthannā wa-al-jamʻu — Il singolare, il duale e il plurale</span></div>
+    <div class="pn">١</div>
+  </div>
+
+  <div class="theory">
+    <p>In arabo, ogni nome (<span class="ar-inline">اِسْمٌ</span> — <span class="tr-sm">ismun</span>, «nome») possiede tre forme numerali:</p>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--navy)">١</div><div><h2>المُفْرَدُ</h2><span class="sb">al-mufradu — Il singolare</span></div></div>
+  <div class="theory">
+    <p>Il <strong>singolare</strong> (<span class="ar-inline">مُفْرَدٌ</span> — <span class="tr-sm">mufradun</span>) indica <strong>un solo</strong> elemento. È la forma base del nome.</p>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">كِتَابٌ</span>
+    <span class="tr-line">kitābun</span>
+    <span class="it-line">un libro (singolare)</span>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">مُعَلِّمَةٌ</span>
+    <span class="tr-line">muʻallimatun</span>
+    <span class="it-line">una maestra (singolare)</span>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--gold)">٢</div><div><h2>المُثَنَّى</h2><span class="sb">al-muthannā — Il duale</span></div></div>
+  <div class="theory">
+    <p>Il <strong>duale</strong> (<span class="ar-inline">مُثَنًّى</span> — <span class="tr-sm">muthannā</span>) indica esattamente <strong>due</strong> elementi. Si forma aggiungendo il suffisso <span class="ar-inline">ـَانِ</span> (<span class="tr-sm">-āni</span>) al caso nominativo, oppure <span class="ar-inline">ـَيْنِ</span> (<span class="tr-sm">-ayni</span>) al caso accusativo e genitivo.</p>
+  </div>
+
+  <table class="ttbl no-break">
+    <thead><tr>
+      <th style="background:var(--navy)">Traduzione</th>
+      <th style="background:var(--gold)">ALA-LC</th>
+      <th style="background:var(--gold)">Duale / مُثَنًّى</th>
+      <th style="background:var(--navy)">ALA-LC</th>
+      <th style="background:var(--navy)">Singolare / مُفْرَدٌ</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="it-cell">due libri</td><td class="tr-cell">kitābāni</td><td class="ar-cell">كِتَابَانِ</td><td class="tr-cell">kitābun</td><td class="ar-cell">كِتَابٌ</td></tr>
+      <tr><td class="it-cell">due maestre</td><td class="tr-cell">muʻallimatāni</td><td class="ar-cell">مُعَلِّمَتَانِ</td><td class="tr-cell">muʻallimatun</td><td class="ar-cell">مُعَلِّمَةٌ</td></tr>
+      <tr><td class="it-cell">due cavalli</td><td class="tr-cell">ḥiṣānāni</td><td class="ar-cell">حِصَانَانِ</td><td class="tr-cell">ḥiṣānun</td><td class="ar-cell">حِصَانٌ</td></tr>
+      <tr><td class="it-cell">due studenti</td><td class="tr-cell">ṭālibāni</td><td class="ar-cell">طَالِبَانِ</td><td class="tr-cell">ṭālibun</td><td class="ar-cell">طَالِبٌ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note no-break">
+    <strong>Nota:</strong> Quando il nome femminile termina in <span class="ar-inline">ـَة</span> (tāʾ marbūṭah), questa diventa <span class="ar-inline">ـَتَانِ</span> (-<em>tatāni</em>) nel duale. Es.: <span class="ar-inline">تُفَّاحَةٌ</span> (<em>tuffāḥatun</em>, «una mela») → <span class="ar-inline">تُفَّاحَتَانِ</span> (<em>tuffāḥatāni</em>, «due mele»).
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--teal)">٣</div><div><h2>الجَمْعُ</h2><span class="sb">al-jamʻu — Il plurale</span></div></div>
+  <div class="theory">
+    <p>Il <strong>plurale</strong> (<span class="ar-inline">جَمْعٌ</span> — <span class="tr-sm">jamʻun</span>) indica <strong>tre o più</strong> elementi. In arabo esistono tre tipi di plurale (v. capitolo 5 per i dettagli):</p>
+    <p>• <strong>Plurale maschile regolare</strong> (<span class="ar-inline">جَمْعُ المُذَكَّرِ السَّالِمِ</span> — <span class="tr-sm">jamʻu al-mudhakkari as-sālimi</span>): suffisso <span class="ar-inline">ـُونَ</span> (<span class="tr-sm">-ūna</span>).<br>
+    Es.: <span class="ar-inline">مُعَلِّمٌ</span> (<span class="tr-sm">muʻallimun</span>, «maestro») → <span class="ar-inline">مُعَلِّمُونَ</span> (<span class="tr-sm">muʻallimūna</span>, «maestri»)</p>
+    <p>• <strong>Plurale femminile regolare</strong> (<span class="ar-inline">جَمْعُ المُؤَنَّثِ السَّالِمِ</span> — <span class="tr-sm">jamʻu al-muʾannathi as-sālimi</span>): suffisso <span class="ar-inline">ـَاتٌ</span> (<span class="tr-sm">-ātun</span>).<br>
+    Es.: <span class="ar-inline">مُعَلِّمَةٌ</span> (<span class="tr-sm">muʻallimatun</span>, «maestra») → <span class="ar-inline">مُعَلِّمَاتٌ</span> (<span class="tr-sm">muʻallimātun</span>, «maestre»)</p>
+    <p>• <strong>Plurale fratto</strong> (<span class="ar-inline">جَمْعُ التَّكْسِيرِ</span> — <span class="tr-sm">jamʻu at-taksīri</span>): la struttura interna della parola cambia; va memorizzato.<br>
+    Es.: <span class="ar-inline">كِتَابٌ</span> (<span class="tr-sm">kitābun</span>, «libro») → <span class="ar-inline">كُتُبٌ</span> (<span class="tr-sm">kutubun</span>, «libri»)</p>
+  </div>
+</div>
+
+<!-- ═══════ THEORY 2: ASMĀʾ AL-ISHĀRAH ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">أَسْمَاءُ الإشَارَةِ</span><br><span class="ti">asmāʾu al-ishārati — I pronomi dimostrativi</span></div>
+    <div class="pn">٢</div>
+  </div>
+
+  <div class="theory">
+    <p>I <strong>pronomi dimostrativi</strong> (<span class="ar-inline">أَسْمَاءُ الإشَارَةِ</span> — <span class="tr-sm">asmāʾu al-ishārati</span>, letteralmente «nomi dell'indicazione») servono a indicare un elemento vicino a chi parla. In arabo variano per <strong>genere</strong> (maschile/femminile) e <strong>numero</strong> (singolare, duale, plurale).</p>
+  </div>
+
+  <table class="ttbl no-break">
+    <thead><tr>
+      <th style="background:var(--teal)">Traduzione</th>
+      <th style="background:var(--teal)">ALA-LC</th>
+      <th style="background:var(--teal)">Dimostrativo</th>
+      <th style="background:var(--teal)">Genere / Numero</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="it-cell">questo</td><td class="tr-cell">hādhā</td><td class="ar-cell">هَذَا</td><td class="it-cell">maschile singolare</td></tr>
+      <tr><td class="it-cell">questa</td><td class="tr-cell">hādhihi</td><td class="ar-cell">هَذِهِ</td><td class="it-cell">femminile singolare</td></tr>
+      <tr><td class="it-cell">questi due</td><td class="tr-cell">hādhāni</td><td class="ar-cell">هَذَانِ</td><td class="it-cell">maschile duale</td></tr>
+      <tr><td class="it-cell">queste due</td><td class="tr-cell">hātāni</td><td class="ar-cell">هَاتَانِ</td><td class="it-cell">femminile duale</td></tr>
+      <tr><td class="it-cell">questi / queste</td><td class="tr-cell">hāʾulāʾi</td><td class="ar-cell">هَؤُلَاءِ</td><td class="it-cell">plurale (m. e f.)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="theory"><p><strong>Struttura della frase con il dimostrativo:</strong> il dimostrativo precede il nome:</p></div>
+
+  <div class="ex-box no-break">
+    <span class="ar-line">هَذَا كِتَابٌ</span>
+    <span class="tr-line">hādhā kitābun</span>
+    <span class="it-line">questo (è) un libro</span>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">هَذِهِ شَجَرَةٌ</span>
+    <span class="tr-line">hādhihi shajaratun</span>
+    <span class="it-line">questa (è) un albero</span>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">هَذَانِ وَلَدَانِ</span>
+    <span class="tr-line">hādhāni waladāni</span>
+    <span class="it-line">questi due (sono) due ragazzi</span>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">هَؤُلَاءِ طُلَّابٌ</span>
+    <span class="tr-line">hāʾulāʾi ṭullābun</span>
+    <span class="it-line">questi (sono) studenti</span>
+  </div>
+
+  <div class="note no-break">
+    <strong>Trasformazione in pronome di terza persona:</strong> il dimostrativo può essere sostituito dal pronome personale staccato corrispondente:<br>
+    <span class="ar-inline">هَذَا رَجُلٌ</span> (<em>hādhā rajulun</em>, «questo è un uomo»)
+    → <span class="ar-inline">هُوَ رَجُلٌ</span> (<em>huwa rajulun</em>, «lui è un uomo»)
+  </div>
+
+  <div class="gr"><span>✦</span></div>
+
+  <!-- THEORY 3: LĀM SHAMSĪYAH WA-AL-QAMARĪYAH -->
+  <div class="st"><div class="sn" style="background:var(--gold)">٣</div><div><h2>اللَّامُ الشَّمْسِيَّةُ وَالقَمَرِيَّةُ</h2><span class="sb">al-lāmu ash-shamsīyatu wa-al-qamarīyatu — La lām solare e la lām lunare</span></div></div>
+
+  <div class="theory">
+    <p>L'articolo determinativo arabo è <span class="ar-inline">ال</span> (<span class="tr-sm">al-</span>, «il/lo/la/i/gli/le»). La pronuncia della lettera <span class="ar-inline">ل</span> (lām) dell'articolo cambia a seconda della lettera che segue:</p>
+
+    <p><strong>☀️ Lām solare</strong> (<span class="ar-inline">لَامٌ شَمْسِيَّةٌ</span> — <span class="tr-sm">lāmun shamsīyatun</span>): quando il nome inizia con una delle 14 <strong>lettere solari</strong>, la lām <strong>non si pronuncia</strong> e la lettera iniziale del nome viene raddoppiata (shaddah). Si chiamano «solari» perché la parola <span class="ar-inline">شَمْسٌ</span> (<span class="tr-sm">shamsun</span>, «sole») inizia con una lettera solare.</p>
+  </div>
+
+  <div style="font-family:'Lora',serif;font-size:.68rem;direction:ltr;text-align:left;margin-bottom:2mm;color:var(--ink)"><strong>Le 14 lettere solari:</strong></div>
+  <div class="letter-grid">
+    <div class="lg-item sun">ت</div><div class="lg-item sun">ث</div><div class="lg-item sun">د</div><div class="lg-item sun">ذ</div><div class="lg-item sun">ر</div><div class="lg-item sun">ز</div><div class="lg-item sun">س</div><div class="lg-item sun">ش</div><div class="lg-item sun">ص</div><div class="lg-item sun">ض</div><div class="lg-item sun">ط</div><div class="lg-item sun">ظ</div><div class="lg-item sun">ل</div><div class="lg-item sun">ن</div>
+  </div>
+
+  <div class="ex-box no-break">
+    <span class="ar-line">الشَّمْسُ</span>
+    <span class="tr-line">ash-shamsu (la lām si assimila alla شين)</span>
+    <span class="it-line">il sole</span>
+  </div>
+
+  <div class="theory">
+    <p><strong>🌙 Lām lunare</strong> (<span class="ar-inline">لَامٌ قَمَرِيَّةٌ</span> — <span class="tr-sm">lāmun qamarīyatun</span>): quando il nome inizia con una delle 14 <strong>lettere lunari</strong>, la lām <strong>si pronuncia</strong> normalmente. Si chiamano «lunari» dalla parola <span class="ar-inline">قَمَرٌ</span> (<span class="tr-sm">qamarun</span>, «luna»).</p>
+  </div>
+
+  <div style="font-family:'Lora',serif;font-size:.68rem;direction:ltr;text-align:left;margin-bottom:2mm;color:var(--ink)"><strong>Le 14 lettere lunari:</strong></div>
+  <div class="letter-grid">
+    <div class="lg-item moon">أ</div><div class="lg-item moon">ب</div><div class="lg-item moon">ج</div><div class="lg-item moon">ح</div><div class="lg-item moon">خ</div><div class="lg-item moon">ع</div><div class="lg-item moon">غ</div><div class="lg-item moon">ف</div><div class="lg-item moon">ق</div><div class="lg-item moon">ك</div><div class="lg-item moon">م</div><div class="lg-item moon">ه</div><div class="lg-item moon">و</div><div class="lg-item moon">ي</div>
+  </div>
+
+  <div class="ex-box no-break">
+    <span class="ar-line">القَمَرُ</span>
+    <span class="tr-line">al-qamaru (la lām si pronuncia)</span>
+    <span class="it-line">la luna</span>
+  </div>
+</div>
+
+<!-- ═══════ THEORY 4: AḌ-ḌAMĪR AL-MUNFAṢIL ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">الضَّمِيرُ المُنْفَصِلُ</span><br><span class="ti">aḍ-ḍamīru al-munfaṣilu — Il pronome personale staccato</span></div>
+    <div class="pn">٣</div>
+  </div>
+
+  <div class="theory">
+    <p>I <strong>pronomi personali staccati</strong> (<span class="ar-inline">الضَّمَائِرُ المُنْفَصِلَةُ</span> — <span class="tr-sm">aḍ-ḍamāʾiru al-munfaṣilatu</span>, letteralmente «i pronomi separati») sono parole indipendenti che indicano la persona. Si chiamano «staccati» perché stanno da soli nella frase, a differenza dei pronomi suffissi che si attaccano al verbo o al nome.</p>
+  </div>
+
+  <table class="ttbl no-break">
+    <thead><tr>
+      <th style="background:var(--rose)">Traduzione</th>
+      <th style="background:var(--rose)">ALA-LC</th>
+      <th style="background:var(--rose)">Pronome</th>
+      <th style="background:var(--rose)">Persona</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="it-cell">io</td><td class="tr-cell">anā</td><td class="ar-cell">أَنَا</td><td class="it-cell">1ª sing.</td></tr>
+      <tr><td class="it-cell">tu (m.)</td><td class="tr-cell">anta</td><td class="ar-cell">أَنْتَ</td><td class="it-cell">2ª sing. m.</td></tr>
+      <tr><td class="it-cell">tu (f.)</td><td class="tr-cell">anti</td><td class="ar-cell">أَنْتِ</td><td class="it-cell">2ª sing. f.</td></tr>
+      <tr><td class="it-cell">egli / lui</td><td class="tr-cell">huwa</td><td class="ar-cell">هُوَ</td><td class="it-cell">3ª sing. m.</td></tr>
+      <tr><td class="it-cell">ella / lei</td><td class="tr-cell">hiya</td><td class="ar-cell">هِيَ</td><td class="it-cell">3ª sing. f.</td></tr>
+      <tr><td class="it-cell">noi</td><td class="tr-cell">naḥnu</td><td class="ar-cell">نَحْنُ</td><td class="it-cell">1ª plur.</td></tr>
+      <tr><td class="it-cell">voi due (m./f.)</td><td class="tr-cell">antumā</td><td class="ar-cell">أَنْتُمَا</td><td class="it-cell">2ª duale</td></tr>
+      <tr><td class="it-cell">essi due / loro due</td><td class="tr-cell">humā</td><td class="ar-cell">هُمَا</td><td class="it-cell">3ª duale</td></tr>
+      <tr><td class="it-cell">voi (m.)</td><td class="tr-cell">antum</td><td class="ar-cell">أَنْتُمْ</td><td class="it-cell">2ª plur. m.</td></tr>
+      <tr><td class="it-cell">voi (f.)</td><td class="tr-cell">antunna</td><td class="ar-cell">أَنْتُنَّ</td><td class="it-cell">2ª plur. f.</td></tr>
+      <tr><td class="it-cell">essi / loro (m.)</td><td class="tr-cell">hum</td><td class="ar-cell">هُمْ</td><td class="it-cell">3ª plur. m.</td></tr>
+      <tr><td class="it-cell">esse / loro (f.)</td><td class="tr-cell">hunna</td><td class="ar-cell">هُنَّ</td><td class="it-cell">3ª plur. f.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="theory"><p><strong>Uso nella frase nominale:</strong> il pronome staccato funge da soggetto nella frase nominale araba (senza verbo «essere», che è sottinteso al presente):</p></div>
+
+  <div class="ex-box no-break">
+    <span class="ar-line">هُوَ مُعَلِّمٌ</span>
+    <span class="tr-line">huwa muʻallimun</span>
+    <span class="it-line">lui (è) un maestro</span>
+  </div>
+  <div class="ex-box no-break">
+    <span class="ar-line">نَحْنُ طُلَّابٌ</span>
+    <span class="tr-line">naḥnu ṭullābun</span>
+    <span class="it-line">noi (siamo) studenti</span>
+  </div>
+
+  <div class="note no-break">
+    <strong>Concordanza:</strong> il pronome deve concordare in genere e numero con il predicato.<br>
+    <span class="ar-inline">أَنَا مُعَلِّمٌ</span> (<em>anā muʻallimun</em>) = io (sono) maestro (uomo)<br>
+    <span class="ar-inline">أَنَا مُعَلِّمَةٌ</span> (<em>anā muʻallimatun</em>) = io (sono) maestra (donna)
+  </div>
+
+  <div class="gr"><span>✦</span></div>
+
+  <!-- THEORY 5: TAṢNĪf al-JUMŪʻ -->
+  <div class="st"><div class="sn" style="background:var(--rose)">٥</div><div><h2>تَصْنِيفُ الجُمُوعِ</h2><span class="sb">taṣnīfu al-jumūʻi — Classificazione dei plurali</span></div></div>
+
+  <div class="theory"><p>Come anticipato nel capitolo 1, in arabo esistono tre tipi di plurale:</p></div>
+
+  <table class="ttbl no-break">
+    <thead><tr>
+      <th style="background:var(--navy)">Tipo</th>
+      <th style="background:var(--navy)">ALA-LC</th>
+      <th style="background:var(--navy)">Arabo</th>
+      <th style="background:var(--navy)">Formazione</th>
+      <th style="background:var(--navy)">Esempio</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="it-cell">Pl. maschile regolare</td>
+        <td class="tr-cell">jamʻu al-mudhakkari as-sālimi</td>
+        <td class="ar-cell">جَمْعُ المُذَكَّرِ السَّالِمِ</td>
+        <td class="it-cell">+ ونَ (-ūna)</td>
+        <td class="ar-cell">مُهَنْدِسُونَ</td>
+      </tr>
+      <tr>
+        <td class="it-cell">Pl. femminile regolare</td>
+        <td class="tr-cell">jamʻu al-muʾannathi as-sālimi</td>
+        <td class="ar-cell">جَمْعُ المُؤَنَّثِ السَّالِمِ</td>
+        <td class="it-cell">+ ـَاتٌ (-ātun)</td>
+        <td class="ar-cell">مُعَلِّمَاتٌ</td>
+      </tr>
+      <tr>
+        <td class="it-cell">Plurale fratto (irregolare)</td>
+        <td class="tr-cell">jamʻu at-taksīri</td>
+        <td class="ar-cell">جَمْعُ التَّكْسِيرِ</td>
+        <td class="it-cell">cambio interno</td>
+        <td class="ar-cell">كُتُبٌ</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="theory">
+    <p><strong>Come riconoscerli:</strong></p>
+    <p>• <strong>Pl. masch. regolare:</strong> termina in <span class="ar-inline">ـُونَ</span> (<span class="tr-sm">-ūna</span>) o <span class="ar-inline">ـِينَ</span> (<span class="tr-sm">-īna</span>). Si usa per esseri umani maschili.<br>
+    Es.: <span class="ar-inline">مُهَنْدِسٌ</span> (<span class="tr-sm">muhandisun</span>, «ingegnere») → <span class="ar-inline">مُهَنْدِسُونَ</span> (<span class="tr-sm">muhandisūna</span>, «ingegneri»)</p>
+    <p>• <strong>Pl. femm. regolare:</strong> termina in <span class="ar-inline">ـَاتٌ</span> (<span class="tr-sm">-ātun</span>). Si usa spesso per nomi femminili e alcuni nomi non umani.<br>
+    Es.: <span class="ar-inline">مُعَلِّمَةٌ</span> (<span class="tr-sm">muʻallimatun</span>, «maestra») → <span class="ar-inline">مُعَلِّمَاتٌ</span> (<span class="tr-sm">muʻallimātun</span>, «maestre»)</p>
+    <p>• <strong>Plurale fratto:</strong> la struttura interna cambia in modi non prevedibili. Va memorizzato caso per caso.<br>
+    Es.: <span class="ar-inline">وَلَدٌ</span> (<span class="tr-sm">waladun</span>, «ragazzo») → <span class="ar-inline">أَوْلَادٌ</span> (<span class="tr-sm">awlādun</span>, «ragazzi»);<br>
+    <span class="ar-inline">حَقِيبَةٌ</span> (<span class="tr-sm">ḥaqībatun</span>, «borsa») → <span class="ar-inline">حَقَائِبُ</span> (<span class="tr-sm">ḥaqāʾibu</span>, «borse»)</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ═══════════════ E S E R C I Z I ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<!-- ═══════ EX PAGE 1: SINGOLARE / DUALE / PLURALE ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">تَمْرِينٌ — المُفْرَدُ وَالمُثَنَّى وَالجَمْعُ</span><br><span class="ti">tamrīnun — al-mufradu wa-al-muthannā wa-al-jamʻu — Esercizio: singolare, duale, plurale</span></div>
+    <div class="pn">٤</div>
+  </div>
+
+  <div class="ins">
+    إقرَأْ ثُمَّ صَنِّفِ الكَلِمَاتِ الآتِيَةَ إِلَى مُفْرَدٍ، وَمُثَنًّى، وَجَمْعٍ
+    <span class="it"><em>iqraʾ thumma ṣannifi al-kalimāti al-ātiyata ilā mufradin, wa-muthannā, wa-jamʻin</em> — Leggi e poi classifica le seguenti parole in: singolare, duale, plurale</span>
+  </div>
+
+  <div class="words">
+    <div class="w"><span class="ar">كُرَةٌ</span><span class="tr">kuratun</span><span class="it">palla</span></div>
+    <div class="w"><span class="ar">حِصَانَانِ</span><span class="tr">ḥiṣānāni</span><span class="it">due cavalli</span></div>
+    <div class="w"><span class="ar">وُرُودٌ</span><span class="tr">wurūdun</span><span class="it">fiori</span></div>
+    <div class="w"><span class="ar">بِنْتٌ</span><span class="tr">bintun</span><span class="it">figlia</span></div>
+    <div class="w"><span class="ar">أَوْلَادٌ</span><span class="tr">awlādun</span><span class="it">figli</span></div>
+    <div class="w"><span class="ar">مُعَلِّمَتَانِ</span><span class="tr">muʻallimatāni</span><span class="it">due maestre</span></div>
+    <div class="w"><span class="ar">أَسَدٌ</span><span class="tr">asadun</span><span class="it">leone</span></div>
+    <div class="w"><span class="ar">تُفَّاحَتَانِ</span><span class="tr">tuffāḥatāni</span><span class="it">due mele</span></div>
+    <div class="w"><span class="ar">بُرْتُقَالَتَانِ</span><span class="tr">burtuqālatāni</span><span class="it">due arance</span></div>
+    <div class="w"><span class="ar">كِتَابٌ</span><span class="tr">kitābun</span><span class="it">libro</span></div>
+    <div class="w"><span class="ar">كُتُبٌ</span><span class="tr">kutubun</span><span class="it">libri</span></div>
+    <div class="w"><span class="ar">كِتَابَانِ</span><span class="tr">kitābāni</span><span class="it">due libri</span></div>
+    <div class="w"><span class="ar">أَطِبَّاءُ</span><span class="tr">aṭibbāʾu</span><span class="it">medici</span></div>
+    <div class="w"><span class="ar">جُنُودٌ</span><span class="tr">junūdun</span><span class="it">soldati</span></div>
+    <div class="w"><span class="ar">شُرْطِيٌّ</span><span class="tr">shurṭīyun</span><span class="it">poliziotto</span></div>
+  </div>
+
+  <table class="ctbl">
+    <thead><tr>
+      <th style="background:var(--navy);border-radius:5px 0 0 0">مُفْرَدٌ<span class="en">mufradun — singolare</span></th>
+      <th style="background:var(--gold)">مُثَنًّى<span class="en">muthannā — duale</span></th>
+      <th style="background:var(--teal);border-radius:0 5px 0 0">جَمْعٌ<span class="en">jamʻun — plurale</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════ EX PAGE 2: DIMOSTRATIVI — Ex 1 & 2 ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">تَمَارِينُ — أَسْمَاءُ الإشَارَةِ</span><br><span class="ti">tamārīnu — asmāʾu al-ishārati — Esercizi: pronomi dimostrativi</span></div>
+    <div class="pn">٥</div>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--teal)">١</div><div><h2>حَوِّلِ اسْمَ الإشَارَةِ إِلَى ضَمِيرٍ غَائِبٍ</h2><span class="sb">ḥawwili isma al-ishārati ilā ḍamīrin ghāʾibin — Trasforma il dimostrativo in un pronome di terza persona</span></div></div>
+
+  <div class="trows no-break">
+    <div class="trow exr">
+      <div class="from"><strong>هَذَا</strong> رَجُلٌ</div><div class="arr">⟵</div><div class="to"><strong>هُوَ</strong> رَجُلٌ</div>
+      <div class="trl">hādhā rajulun → huwa rajulun</div>
+      <div class="gl">questo (è) un uomo → lui (è) un uomo</div>
+    </div>
+    <div class="trow">
+      <div class="from">• <strong>هَذَا</strong> جُحَا</div><div class="arr">⟵</div><div class="to"><span class="bl">&nbsp;</span></div>
+      <div class="trl">hādhā Juḥā →</div>
+      <div class="gl">questo (è) Giuḥā</div>
+    </div>
+    <div class="trow">
+      <div class="from">• <strong>هَذِهِ</strong> زَوْجَةُ جُحَا</div><div class="arr">⟵</div><div class="to"><span class="bl">&nbsp;</span></div>
+      <div class="trl">hādhihi zawjatu Juḥā →</div>
+      <div class="gl">questa (è) la moglie di Giuḥā</div>
+    </div>
+    <div class="trow">
+      <div class="from">• <strong>هَذَانِ</strong> وَلَدَانِ</div><div class="arr">⟵</div><div class="to"><span class="bl">&nbsp;</span></div>
+      <div class="trl">hādhāni waladāni →</div>
+      <div class="gl">questi due (sono) due ragazzi</div>
+    </div>
+    <div class="trow">
+      <div class="from">• <strong>هَؤُلَاءِ</strong> شَبَابٌ</div><div class="arr">⟵</div><div class="to"><span class="bl">&nbsp;</span></div>
+      <div class="trl">hāʾulāʾi shabābun →</div>
+      <div class="gl">questi (sono) giovani</div>
+    </div>
+  </div>
+
+  <div class="gr"><span>✦</span></div>
+
+  <div class="st"><div class="sn" style="background:var(--gold)">٢</div><div><h2>اِخْتَرِ اسْمَ الإشَارَةِ المُنَاسِبَ</h2><span class="sb">ikhtari isma al-ishārati al-munāsiba — Scegli il dimostrativo adatto tra quelli tra parentesi</span></div></div>
+
+  <div class="chips">
+    <div class="ch te"><span class="ar">هَذَا</span><span class="tr">hādhā</span><span class="lb">questo (m.sg)</span></div>
+    <div class="ch te"><span class="ar">هَذِهِ</span><span class="tr">hādhihi</span><span class="lb">questa (f.sg)</span></div>
+    <div class="ch na"><span class="ar">هَذَانِ</span><span class="tr">hādhāni</span><span class="lb">questi due (m.)</span></div>
+    <div class="ch na"><span class="ar">هَاتَانِ</span><span class="tr">hātāni</span><span class="lb">queste due (f.)</span></div>
+    <div class="ch go"><span class="ar">هَؤُلَاءِ</span><span class="tr">hāʾulāʾi</span><span class="lb">questi/e (pl.)</span></div>
+  </div>
+
+  <div class="frows no-break">
+    <div class="fr"><div class="fnum" style="background:var(--teal)">✓</div><div class="fsen"><span class="bl">&nbsp;</span> جُنْدِيَّانِ مُخْلِصَانِ</div><div class="ftrl">___ jundīyāni mukhliṣāni</div><div class="fgl">___ due soldati leali</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--teal)">✓</div><div class="fsen"><span class="bl">&nbsp;</span> طَائِرَتَانِ فِي السَّمَاءِ</div><div class="ftrl">___ ṭāʾiratāni fī as-samāʾi</div><div class="fgl">___ due aerei nel cielo</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--teal)">✓</div><div class="fsen"><span class="bl">&nbsp;</span> طَيَّارُونَ مِصْرِيُّونَ</div><div class="ftrl">___ ṭayyārūna miṣrīyūna</div><div class="fgl">___ piloti egiziani</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--teal)">✓</div><div class="fsen"><span class="bl">&nbsp;</span> جَيْشُ الوَطَنِ</div><div class="ftrl">___ jayshu al-waṭani</div><div class="fgl">___ l'esercito della patria</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--teal)">✓</div><div class="fsen"><span class="bl">&nbsp;</span> سَمَاءُ بِلَادِي</div><div class="ftrl">___ samāʾu bilādī</div><div class="fgl">___ il cielo del mio paese</div></div>
+  </div>
+</div>
+
+<!-- ═══════ EX PAGE 3: DIMOSTRATIVI — Ex 3 & 4 ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">أَسْمَاءُ الإشَارَةِ — تَابِعٌ</span><br><span class="ti">asmāʾu al-ishārati — tābiʻun — I pronomi dimostrativi — continua</span></div>
+    <div class="pn">٦</div>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--navy)">٣</div><div><h2>ضَعِ اسْمَ الإشَارَةِ المُنَاسِبَ مَكَانَ النُّقَطِ</h2><span class="sb">ḍaʻi isma al-ishārati al-munāsiba makāna an-nuqaṭi — Metti il dimostrativo adatto al posto dei puntini</span></div></div>
+
+  <div class="frows no-break">
+    <div class="fr"><div class="fsen"><span class="bl">&nbsp;</span> شَجَرَةٌ</div><div class="ftrl">___ shajaratun</div><div class="fgl">___ (è) un albero</div></div>
+    <div class="fr"><div class="fsen"><span class="bl">&nbsp;</span> أَصْدِقَاءُ</div><div class="ftrl">___ aṣdiqāʾu</div><div class="fgl">___ (sono) amici</div></div>
+    <div class="fr"><div class="fsen"><span class="bl">&nbsp;</span> أَصْحَابٌ</div><div class="ftrl">___ aṣḥābun</div><div class="fgl">___ (sono) compagni</div></div>
+    <div class="fr"><div class="fsen"><span class="bl">&nbsp;</span> غُصْنٌ</div><div class="ftrl">___ ghuṣnun</div><div class="fgl">___ (è) un ramo</div></div>
+    <div class="fr"><div class="fsen"><span class="bl">&nbsp;</span> نَخْلَةٌ</div><div class="ftrl">___ nakhlatun</div><div class="fgl">___ (è) una palma</div></div>
+  </div>
+
+  <div class="gr"><span>✦</span></div>
+
+  <div class="st"><div class="sn" style="background:var(--rose)">٤</div><div><h2>صِلْ بَيْنَ اسْمِ الإشَارَةِ وَالكَلِمَةِ المُنَاسِبَةِ</h2><span class="sb">ṣil bayna ismi al-ishārati wa-al-kalimati al-munāsibati — Collega il dimostrativo alla parola adatta</span></div></div>
+
+  <div class="match no-break">
+    <div class="mcol">
+      <div class="mct">Dimostrativi</div>
+      <div class="mi d">هَذَا<span class="tr">hādhā</span><span class="sm">questo (m.sg)</span></div>
+      <div class="mi d">هَذِهِ<span class="tr">hādhihi</span><span class="sm">questa (f.sg)</span></div>
+      <div class="mi d">هَؤُلَاءِ<span class="tr">hāʾulāʾi</span><span class="sm">questi/e (pl.)</span></div>
+      <div class="mi d">هَذَانِ<span class="tr">hādhāni</span><span class="sm">questi due (m.)</span></div>
+      <div class="mi d">هَاتَانِ<span class="tr">hātāni</span><span class="sm">queste due (f.)</span></div>
+    </div>
+    <div class="mcol">
+      <div class="mct">Parole</div>
+      <div class="mi n">شَجَرَةٌ<span class="tr">shajaratun</span><span class="sm">un albero</span></div>
+      <div class="mi n">تِلْمِيذَانِ<span class="tr">tilmīdhāni</span><span class="sm">due allievi</span></div>
+      <div class="mi n">النِّيلُ<span class="tr">an-Nīlu</span><span class="sm">il Nilo</span></div>
+      <div class="mi n">مُعَلِّمَتَانِ<span class="tr">muʻallimatāni</span><span class="sm">due maestre</span></div>
+      <div class="mi n">فَلَّاحُونَ<span class="tr">fallāḥūna</span><span class="sm">contadini</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ EX PAGE 4: LĀM SOLARE E LUNARE ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">تَمْرِينٌ — اللَّامُ الشَّمْسِيَّةُ وَالقَمَرِيَّةُ</span><br><span class="ti">tamrīnun — al-lāmu ash-shamsīyatu wa-al-qamarīyatu — Esercizio: la lām solare e lunare</span></div>
+    <div class="pn">٧</div>
+  </div>
+
+  <div class="ins">
+    حَدِّدْ نَوْعَ اللَّامِ فِي الكَلِمَاتِ الآتِيَةِ
+    <span class="it"><em>ḥaddid nawʻa al-lāmi fī al-kalimāti al-ātiyati</em> — Indica il tipo di lām nelle seguenti parole</span>
+  </div>
+
+  <div class="lgrid">
+    <div class="lc"><span class="em">🚗</span><span class="ar">السَّيَّارَةُ</span><span class="tr">as-sayyāratu</span><span class="it">l'automobile</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">⚖️</span><span class="ar">الحَكَمُ</span><span class="tr">al-ḥakamu</span><span class="it">l'arbitro</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">🍎</span><span class="ar">الرُّمَّانُ</span><span class="tr">ar-rummānu</span><span class="it">il melograno</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">☎️</span><span class="ar">الهَاتِفُ</span><span class="tr">al-hātifu</span><span class="it">il telefono</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">👨‍🏫</span><span class="ar">المُعَلِّمُ</span><span class="tr">al-muʻallimu</span><span class="it">il maestro</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">🍏</span><span class="ar">التُّفَّاحُ</span><span class="tr">at-tuffāḥu</span><span class="it">la mela</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">🐓</span><span class="ar">الدِّيكُ</span><span class="tr">ad-dīku</span><span class="it">il gallo</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+    <div class="lc"><span class="em">🐘</span><span class="ar">الفِيلُ</span><span class="tr">al-fīlu</span><span class="it">l'elefante</span><div class="opts"><span class="opt s">☀️ شمسيّة</span><span class="opt m">🌙 قمريّة</span></div></div>
+  </div>
+</div>
+
+<!-- ═══════ EX PAGE 5: PRONOMI PERSONALI — Q1 ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">تَمَارِينُ — الضَّمِيرُ المُنْفَصِلُ</span><br><span class="ti">tamārīnu — aḍ-ḍamīru al-munfaṣilu — Esercizi: il pronome personale staccato</span></div>
+    <div class="pn">٨</div>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--rose)">س١</div><div><h2>ضَعِ الضَّمِيرَ المُنْفَصِلَ المُنَاسِبَ فِي المَكَانِ المُنَاسِبِ</h2><span class="sb">ḍaʻi aḍ-ḍamīra al-munfaṣila al-munāsiba fī al-makāni al-munāsibi — Metti il pronome personale staccato adatto nello spazio giusto</span></div></div>
+
+  <div class="chips">
+    <div class="ch ro"><span class="ar">أَنَا</span><span class="tr">anā</span><span class="lb">io</span></div>
+    <div class="ch ro"><span class="ar">أَنْتَ</span><span class="tr">anta</span><span class="lb">tu (m.)</span></div>
+    <div class="ch ro"><span class="ar">أَنْتِ</span><span class="tr">anti</span><span class="lb">tu (f.)</span></div>
+    <div class="ch na"><span class="ar">هُوَ</span><span class="tr">huwa</span><span class="lb">egli</span></div>
+    <div class="ch na"><span class="ar">هُمَا</span><span class="tr">humā</span><span class="lb">essi due</span></div>
+    <div class="ch go"><span class="ar">نَحْنُ</span><span class="tr">naḥnu</span><span class="lb">noi</span></div>
+    <div class="ch go"><span class="ar">أَنْتُمَا</span><span class="tr">antumā</span><span class="lb">voi due</span></div>
+    <div class="ch te"><span class="ar">أَنْتُمْ</span><span class="tr">antum</span><span class="lb">voi (m.)</span></div>
+    <div class="ch te"><span class="ar">أَنْتُنَّ</span><span class="tr">antunna</span><span class="lb">voi (f.)</span></div>
+  </div>
+
+  <div class="frows">
+    <div class="fr"><div class="fnum" style="background:var(--rose)">١</div><div class="fsen"><span class="bl">&nbsp;</span> عُمَّالٌ نَشِيطُونَ.</div><div class="ftrl">___ ʻummālun nashīṭūna</div><div class="fgl">___ (sono) operai laboriosi</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٢</div><div class="fsen"><span class="bl">&nbsp;</span> طَالِبَةٌ نَظِيفَةٌ.</div><div class="ftrl">___ ṭālibatun naẓīfatun</div><div class="fgl">___ (è) una studentessa pulita</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٣</div><div class="fsen"><span class="bl">&nbsp;</span> رَجُلٌ حَكِيمٌ.</div><div class="ftrl">___ rajulun ḥakīmun</div><div class="fgl">___ (è) un uomo saggio</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٤</div><div class="fsen"><span class="bl">&nbsp;</span> فَتَاةٌ مُهَذَّبَةٌ.</div><div class="ftrl">___ fatātun muhadhdhabbatun</div><div class="fgl">___ (è) una ragazza educata</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٥</div><div class="fsen"><span class="bl">&nbsp;</span> مُزَارِعُونَ نَشِيطُونَ.</div><div class="ftrl">___ muzāriʻūna nashīṭūna</div><div class="fgl">___ (sono) contadini laboriosi</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٦</div><div class="fsen"><span class="bl">&nbsp;</span> رَسَّامَانِ بَارِعَانِ.</div><div class="ftrl">___ rassāmāni bāriʻāni</div><div class="fgl">___ (sono) due pittori abili</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٧</div><div class="fsen"><span class="bl">&nbsp;</span> طَالِبَاتٌ مُتَفَوِّقَاتٌ.</div><div class="ftrl">___ ṭālibātun mutafawwiqātun</div><div class="fgl">___ (sono) studentesse eccellenti</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--rose)">٨</div><div class="fsen"><span class="bl">&nbsp;</span> مُهَنْدِسَانِ مَاهِرَانِ.</div><div class="ftrl">___ muhandisāni māhirāni</div><div class="fgl">___ (sono) due ingegneri capaci</div></div>
+  </div>
+</div>
+
+<!-- ═══════ EX PAGE 6: PRONOMI Q2 + PLURALI ═══════ -->
+<div class="pg">
+  <div class="ph">
+    <div><span class="ta">الضَّمِيرُ المُنْفَصِلُ — تَابِعٌ / تَصْنِيفُ الجُمُوعِ</span><br><span class="ti">aḍ-ḍamīru al-munfaṣilu — tābiʻun / taṣnīfu al-jumūʻi — Pronomi (continua) / Classificazione plurali</span></div>
+    <div class="pn">٩</div>
+  </div>
+
+  <div class="st"><div class="sn" style="background:var(--navy)">س٢</div><div><h2>اِخْتَرِ الكَلِمَةَ المُنَاسِبَةَ وَضَعْهَا فِي الفَرَاغِ المُنَاسِبِ</h2><span class="sb">ikhtari al-kalimata al-munāsibata wa-ḍaʻhā fī al-farāghi al-munāsibi — Scegli la parola adatta e mettila nello spazio giusto</span></div></div>
+
+  <div class="wbank">
+    <div class="wb">مُعَلِّمَةٌ<span class="tr">muʻallimatun</span><span class="sm">maestra</span></div>
+    <div class="wb">طَالِبَتَانِ<span class="tr">ṭālibatāni</span><span class="sm">due studentesse</span></div>
+    <div class="wb">مُهَنْدِسَانِ<span class="tr">muhandisāni</span><span class="sm">due ingegneri</span></div>
+    <div class="wb">تِلْمِيذٌ<span class="tr">tilmīdhun</span><span class="sm">allievo</span></div>
+    <div class="wb">فَلَّاحَاتٌ<span class="tr">fallāḥātun</span><span class="sm">contadine</span></div>
+    <div class="wb">طُلَّابٌ<span class="tr">ṭullābun</span><span class="sm">studenti</span></div>
+  </div>
+
+  <div class="frows no-break">
+    <div class="fr"><div class="fnum" style="background:var(--navy)">١</div><div class="fsen">هُوَ <span class="bl">&nbsp;</span> مُجْتَهِدٌ.</div><div class="ftrl">huwa ___ mujtahidun</div><div class="fgl">lui (è) ___ diligente</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--navy)">٢</div><div class="fsen">هُمَا <span class="bl">&nbsp;</span> مَاهِرَانِ.</div><div class="ftrl">humā ___ māhirāni</div><div class="fgl">loro due (sono) ___ capaci</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--navy)">٣</div><div class="fsen">أَنَا <span class="bl">&nbsp;</span> مُخْلِصَةٌ.</div><div class="ftrl">anā ___ mukhliṣatun</div><div class="fgl">io (sono) ___ sincera</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--navy)">٤</div><div class="fsen">نَحْنُ <span class="bl">&nbsp;</span> نَشِيطَاتٌ.</div><div class="ftrl">naḥnu ___ nashīṭātun</div><div class="fgl">noi (siamo) ___ laboriose</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--navy)">٥</div><div class="fsen">هُمْ <span class="bl">&nbsp;</span> مُجِدُّونَ.</div><div class="ftrl">hum ___ mujiddūna</div><div class="fgl">loro (sono) ___ diligenti</div></div>
+    <div class="fr"><div class="fnum" style="background:var(--navy)">٦</div><div class="fsen">أَنْتُمَا <span class="bl">&nbsp;</span> مُؤَدَّبَتَانِ.</div><div class="ftrl">antumā ___ muʾaddabatāni</div><div class="fgl">voi due (siete) ___ ben educate</div></div>
+  </div>
+
+  <div class="gr"><span>✦</span></div>
+
+  <div class="st"><div class="sn" style="background:var(--rose)">٥</div><div><h2>تَصْنِيفُ الجُمُوعِ</h2><span class="sb">taṣnīfu al-jumūʻi — Classificazione dei plurali</span></div></div>
+
+  <div class="ins">صَنِّفِ الكَلِمَاتِ الآتِيَةَ<span class="it"><em>ṣannifi al-kalimāti al-ātiyata</em> — Classifica le seguenti parole nei tre tipi di plurale</span></div>
+
+  <div class="words">
+    <div class="w"><span class="ar">حَقَائِبُ</span><span class="tr">ḥaqāʾibu</span><span class="it">borse</span></div>
+    <div class="w"><span class="ar">المُخْتَرِعُونَ</span><span class="tr">al-mukhtariʻūna</span><span class="it">gli inventori</span></div>
+    <div class="w"><span class="ar">التِّلْمِيذَاتُ</span><span class="tr">at-tilmīdhātu</span><span class="it">le allieve</span></div>
+    <div class="w"><span class="ar">أَمَاكِنُ</span><span class="tr">amākinu</span><span class="it">luoghi</span></div>
+    <div class="w"><span class="ar">المُعَلِّمَاتُ</span><span class="tr">al-muʻallimātu</span><span class="it">le maestre</span></div>
+    <div class="w"><span class="ar">المُهَنْدِسُونَ</span><span class="tr">al-muhandisūna</span><span class="it">gli ingegneri</span></div>
+    <div class="w"><span class="ar">المُسَافِرِينَ</span><span class="tr">al-musāfirīna</span><span class="it">i viaggiatori</span></div>
+    <div class="w"><span class="ar">الأَشْجَارُ</span><span class="tr">al-ashjāru</span><span class="it">gli alberi</span></div>
+    <div class="w"><span class="ar">المُجْتَهِدَاتُ</span><span class="tr">al-mujtahidātu</span><span class="it">le stud. diligenti</span></div>
+  </div>
+
+  <table class="ctbl">
+    <thead><tr>
+      <th style="background:var(--rose);border-radius:5px 0 0 0">جَمْعُ التَّكْسِيرِ<span class="en">jamʻu at-taksīri — pl. irregolare</span></th>
+      <th style="background:var(--teal)">جَمْعُ المُؤَنَّثِ السَّالِمِ<span class="en">jamʻu al-muʾannathi as-sālimi — pl. f. regolare</span></th>
+      <th style="background:var(--navy);border-radius:0 5px 0 0">جَمْعُ المُذَكَّرِ السَّالِمِ<span class="en">jamʻu al-mudhakkari as-sālimi — pl. m. regolare</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
