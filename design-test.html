@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System Test</title>
+  
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════════
+       DESIGN TOKENS
+       ══════════════════════════════════════════════ */
+    :root {
+      /* ── Colori ── */
+      --bg:                 #faf8f4;
+      --bg-alt:             #f0ece4;
+      --ink:                #2c2c2c;
+      --ink-light:          #5a5a5a;
+      --ink-faint:          #8c8c8c;
+      --accent:             #6b7c5e;    /* verde salvia */
+      --accent-light:       #e8ede4;
+      --accent-warm:        #9a7b5b;    /* marrone sabbioso */
+      --accent-warm-light:  #f2ebe3;
+      --border:             #d5d0c8;
+      --error:              #b05050;
+
+      /* ── Tipografia — scale ── */
+      --text-xs:      0.65rem;
+      --text-sm:      0.80rem;
+      --text-base:    1.00rem;
+      --text-lg:      1.20rem;
+      --text-xl:      1.50rem;
+      --text-2xl:     2.00rem;
+      --text-ar-base: 1.15rem;
+      --text-ar-lg:   1.50rem;
+      --text-ar-xl:   2.00rem;
+      --text-ar-2xl:  2.80rem;
+
+      /* ── Tipografia — famiglie ── */
+      --font-body: 'Lora', serif;
+      --font-ar:   'Noto Naskh Arabic', 'Scheherazade New', serif;
+
+      /* ── Tipografia — altezze riga ── */
+      --lh-body: 1.8;
+      --lh-ar:   2.2;
+
+      /* ── Layout ── */
+      --sidebar-width:  260px;
+      --content-max-w:  780px;
+
+      /* ── Spaziatura ── */
+      --sp-xs: 4px;
+      --sp-sm: 8px;
+      --sp-md: 16px;
+      --sp-lg: 24px;
+      --sp-xl: 40px;
+      --sp-2xl: 64px;
+
+      /* ── Bordi ── */
+      --radius-sm: 3px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-full: 50%;
+
+      /* ── Transizioni ── */
+      --transition-fast:   0.15s ease;
+      --transition-base:   0.2s ease;
+      --transition-slow:   0.3s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg:                 #1a1a1e;
+      --bg-alt:             #24242a;
+      --ink:                #d8d4cc;
+      --ink-light:          #a8a4a0;
+      --ink-faint:          #787470;
+      --accent:             #8fa07a;
+      --accent-light:       #2a2e28;
+      --accent-warm:        #b8967a;
+      --accent-warm-light:  #2e2a26;
+      --border:             #3a3a40;
+      --error:              #c87070;
+    }
+
+    /* ══════════════════════════════════════════════
+       BASE STYLES
+       ══════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: var(--lh-body);
+      transition: background-color var(--transition-slow), color var(--transition-slow);
+      padding: var(--sp-2xl) var(--sp-lg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Testo Arabo Base */
+    .ar {
+      font-family: var(--font-ar);
+      line-height: var(--lh-ar);
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      margin-bottom: var(--sp-sm);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: var(--text-2xl); margin-top: var(--sp-2xl); border-bottom: 2px solid var(--border); padding-bottom: var(--sp-xs); }
+    h2 { font-size: var(--text-xl); margin-top: var(--sp-xl); }
+    h3 { font-size: var(--text-lg); margin-top: var(--sp-lg); }
+
+    p { margin-bottom: var(--sp-md); color: var(--ink-light); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-xl) 0; }
+
+    /* ══════════════════════════════════════════════
+       TEST PAGE COMPONENTS
+       ══════════════════════════════════════════════ */
+    
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+      background: none;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-base);
+      font-size: 1.5rem;
+      padding: var(--sp-xs);
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* 1. Stack delle superfici */
+    .surface-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-md);
+      padding: var(--sp-xl);
+      background-color: var(--bg);
+      border: 1px calc(dashed) var(--border);
+      position: relative;
+    }
+    .surface-stack::before { content: '--bg'; position: absolute; top: -10px; left: 10px; background: var(--bg); padding: 0 4px; font-size: var(--text-xs); color: var(--ink-faint); font-family: monospace; }
+    
+    .surface-alt {
+      background-color: var(--bg-alt);
+      padding: var(--sp-lg);
+      border-radius: var(--radius-md);
+      position: relative;
+    }
+    .surface-alt::before { content: '--bg-alt'; position: absolute; top: 4px; right: 10px; font-size: var(--text-xs); color: var(--ink-faint); font-family: monospace; }
+
+    .surface-card {
+      background-color: var(--bg);
+      padding: var(--sp-md);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .surface-card::before { content: 'Card (--bg + border)'; position: absolute; top: 4px; right: 10px; font-size: var(--text-xs); color: var(--ink-faint); font-family: monospace; }
+
+    .surface-accent-warm {
+      background-color: var(--accent-warm-light);
+      padding: var(--sp-md);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent-warm);
+      position: relative;
+    }
+    .surface-accent-warm::before { content: '--accent-warm-light'; position: absolute; top: 4px; right: 10px; font-size: var(--text-xs); color: var(--accent-warm); font-family: monospace; }
+
+    .surface-accent {
+      background-color: var(--accent-light);
+      padding: var(--sp-md);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      position: relative;
+    }
+    .surface-accent::before { content: '--accent-light'; position: absolute; top: 4px; right: 10px; font-size: var(--text-xs); color: var(--accent); font-family: monospace; }
+
+
+    /* 2. Specimen tipografico */
+    .type-specimen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xl);
+    }
+    .type-col h4 { margin-top: var(--sp-lg); margin-bottom: var(--sp-xs); color: var(--accent); font-family: monospace; font-size: var(--text-sm); }
+    .type-sample { margin-bottom: var(--sp-md); border-bottom: 1px solid var(--border); padding-bottom: var(--sp-xs); }
+    
+    /* 3. Colori */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--sp-md);
+    }
+    .color-swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+    .color-preview { height: 80px; }
+    .color-info { padding: var(--sp-sm); }
+    .color-name { font-family: monospace; font-size: var(--text-sm); color: var(--ink); font-weight: 600;}
+    .color-hex { font-family: monospace; font-size: var(--text-xs); color: var(--ink-faint); margin-top: 4px;}
+
+    /* 4. Componenti */
+    .comp-section {
+      margin-bottom: var(--sp-lg);
+    }
+    .comp-label {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      margin-bottom: var(--sp-sm);
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-sm) var(--sp-lg);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff; /* Overyriding per contrasto su dark/light */
+    }
+    [data-theme="dark"] .btn-primary { color: #1a1a1e; }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background-color: var(--bg-alt);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--accent);
+    }
+    .btn-ghost:hover {
+      background-color: var(--accent-light);
+    }
+
+    .btn-group { display: flex; gap: var(--sp-sm); flex-wrap: wrap; }
+
+    /* Inputs */
+    .form-group {
+      margin-bottom: var(--sp-md);
+      max-width: 300px;
+    }
+    .label {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-light);
+      margin-bottom: var(--sp-xs);
+      font-weight: 600;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--ink);
+      transition: border-color var(--transition-fast), outline var(--transition-fast);
+    }
+    .input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    .input::placeholder { color: var(--ink-faint); }
+
+    /* Badge / Tag */
+    .tag {
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-light);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-size: var(--text-xs);
+      display: inline-block;
+      transition: all var(--transition-fast);
+      cursor: default;
+    }
+    .tag:hover, .tag.active {
+      background-color: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    /* Cloze */
+    .cloze {
+      background-color: var(--accent-warm-light);
+      border: 1px dashed var(--accent-warm);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--accent-warm);
+      padding: 0 4px;
+      display: inline-block;
+      transition: all var(--transition-base);
+    }
+    .cloze:hover {
+      background-color: var(--accent-warm);
+      color: #fff;
+    }
+    [data-theme="dark"] .cloze:hover { color: #1a1a1e; }
+    
+    .cloze.open {
+      background-color: var(--accent-light);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      cursor: default;
+    }
+
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+
+  <h1>Design System Test</h1>
+  <p>Panoramica degli elementi UI e dei token definiti in <code>plan/uiux.md</code>.</p>
+
+  <!-- 1. Stack delle superfici -->
+  <h2>1. Stack delle superfici</h2>
+  <div class="surface-stack">
+    <div class="surface-alt">
+      Testo primario (<code>--ink</code>) su sfondo secondario.
+      <br><span style="color: var(--ink-light)">Testo secondario (<code>--ink-light</code>).</span>
+      <br><span style="color: var(--ink-faint)">Testo debole (<code>--ink-faint</code>).</span>
+
+      <div class="surface-card" style="margin-top: var(--sp-md)">
+        <h3 style="margin-top: 0">Card Surface</h3>
+        <p style="margin-bottom: 0">Questo è un esempio di card, che si solleva (visivamente) dallo sfondo grazie al bordo e a un'ombra leggera (in light mode).</p>
+      </div>
+
+      <div class="surface-accent" style="margin-top: var(--sp-md)">
+        <strong>Nota:</strong> Sfondo per box di appunti, note o esempi evidenziati. Bordo sinistro solid.
+      </div>
+
+      <div class="surface-accent-warm" style="margin-top: var(--sp-md)">
+        <span class="ar" dir="rtl" style="display:block; font-size: var(--text-ar-lg);">هَذَا مِثَالٌ</span>
+        <span style="display:block; font-size: var(--text-xs); font-style: italic; color: var(--ink-faint);">hādhā mithālun</span>
+        <span style="display:block; font-size: var(--text-xs); color: var(--ink-light);">questo è un esempio</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. Specimen tipografico -->
+  <h2>2. Specimen tipografico</h2>
+  <div class="type-specimen">
+    
+    <div class="type-col">
+      <h3>Lora (Italiano)</h3>
+      
+      <h4>--text-2xl (2.00rem, wght 700)</h4>
+      <div class="type-sample" style="font-size: var(--text-2xl); font-weight: 700;">Titolo Principale h1</div>
+      
+      <h4>--text-xl (1.50rem, wght 700)</h4>
+      <div class="type-sample" style="font-size: var(--text-xl); font-weight: 700;">Titolo Pagina h2</div>
+      
+      <h4>--text-lg (1.20rem, wght 600)</h4>
+      <div class="type-sample" style="font-size: var(--text-lg); font-weight: 600;">Titolo Sezione h3</div>
+      
+      <h4>--text-base (1.00rem, body)</h4>
+      <div class="type-sample" style="font-size: var(--text-base);">Questo è il corpo del testo principale, utilizzato per i paragrafi e le spiegazioni teoriche. Offre una buona leggibilità.</div>
+      
+      <h4>--text-sm (0.80rem)</h4>
+      <div class="type-sample" style="font-size: var(--text-sm);">Testo piccolo, usato per didascalie, descrizione delle card, e note.</div>
+      
+      <h4>--text-xs (0.65rem)</h4>
+      <div class="type-sample" style="font-size: var(--text-xs);">Testo molto piccolo, usato tipicamente per traslitterazioni ALA-LC e metadati.</div>
+    </div>
+
+    <div class="type-col">
+      <h3>Noto Naskh Arabic (Arabo)</h3>
+      
+      <h4>--text-ar-2xl (2.80rem, wght 700)</h4>
+      <div class="type-sample ar" dir="rtl" style="font-size: var(--text-ar-2xl); font-weight: 700;">القِرَاءَةُ وَالكِتَابَةُ</div>
+      
+      <h4>--text-ar-xl (2.00rem, wght 700)</h4>
+      <div class="type-sample ar" dir="rtl" style="font-size: var(--text-ar-xl); font-weight: 700;">الدُّرُوسُ</div>
+      
+      <h4>--text-ar-lg (1.50rem, wght 400)</h4>
+      <div class="type-sample ar" dir="rtl" style="font-size: var(--text-ar-lg);">هَذَانِ وَلَدَانِ</div>
+      
+      <h4>--text-ar-base (1.15rem, inline)</h4>
+      <div class="type-sample">
+        Esempio di testo in italiano mescolato con testo arabo inline: <span class="ar" dir="rtl" style="font-size: var(--text-ar-base);">كِتَابٌ</span> (libro).
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 3. Palette colori completa -->
+  <h2>3. Palette Colori</h2>
+  
+  <div class="color-grid" id="color-grid">
+    <!-- Popolato da JS per permettere switch tema e far vedere l'hex ricalcolato -->
+  </div>
+
+  <!-- 4. Componenti base -->
+  <h2>4. Componenti UI Base</h2>
+
+  <div class="comp-section">
+    <span class="comp-label">Buttons</span>
+    <div class="btn-group">
+      <button class="btn btn-primary">Primario (--accent)</button>
+      <button class="btn btn-secondary">Secondario</button>
+      <button class="btn btn-ghost">Ghost</button>
+    </div>
+  </div>
+
+  <div class="comp-section">
+    <span class="comp-label">Tags / Badges</span>
+    <div class="btn-group">
+      <span class="tag">Grammatica</span>
+      <span class="tag active">Vocabolario (Active)</span>
+      <span class="tag">Lezione 1</span>
+    </div>
+  </div>
+
+  <div class="comp-section">
+    <span class="comp-label">Form Input</span>
+    <div class="form-group">
+      <label class="label">Cerca parola</label>
+      <input type="text" class="input" placeholder="Es. kitabun...">
+    </div>
+  </div>
+
+  <div class="comp-section">
+    <span class="comp-label">Divider / Separator</span>
+    <hr>
+  </div>
+
+  <div class="comp-section">
+    <span class="comp-label">Esercizio (Cloze interact mode)</span>
+    <div style="font-size: var(--text-ar-lg); background: var(--bg-alt); padding: var(--sp-md); border-radius: var(--radius-md);">
+      <span class="ar" dir="rtl">هَذَانِ</span>
+      <span class="cloze" id="demo-cloze" title="Clicca per svelare">[...]</span>
+      <span class="ar" dir="rtl">.</span>
+    </div>
+  </div>
+
+  <script>
+    // --- Toggle Theme ---
+    const toggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    
+    // Check local storage or system preference
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let isDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
+
+    if (isDark) {
+      htmlEl.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '🌙';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        htmlEl.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        htmlEl.removeAttribute('data-theme');
+        toggleBtn.textContent = '☀️';
+        localStorage.setItem('theme', 'light');
+      }
+      renderColors(); // Aggiorna gli HEX mostrati
+    });
+
+    // --- Cloze Demo ---
+    const clozeDemo = document.getElementById('demo-cloze');
+    clozeDemo.addEventListener('click', function() {
+      if (!this.classList.contains('open')) {
+        this.classList.add('open');
+        this.innerHTML = '<span class="ar" dir="rtl">وَلَدَانِ</span>';
+      } else {
+         // Reset for demo purposes
+         this.classList.remove('open');
+         this.innerHTML = '[...]';
+      }
+    });
+
+    // --- Render Colori Dinamicamente per mostrare HEX ---
+    const colors = [
+      '--bg', '--bg-alt', 
+      '--ink', '--ink-light', '--ink-faint', 
+      '--accent', '--accent-light', 
+      '--accent-warm', '--accent-warm-light', 
+      '--border', '--error'
+    ];
+
+    const colorGrid = document.getElementById('color-grid');
+
+    function renderColors() {
+      colorGrid.innerHTML = '';
+      // Forza ricalcolo stili
+      const computedStyles = getComputedStyle(document.body);
+      
+      colors.forEach(token => {
+        // Leggi il valore effettivo dal CSS (può variare in base a data-theme)
+        let hexValue = computedStyles.getPropertyValue(token).trim();
+        
+        const swatch = document.createElement('div');
+        swatch.className = 'color-swatch';
+        swatch.innerHTML = `
+          <div class="color-preview" style="background-color: var(${token}); border-bottom: 1px solid var(--border)"></div>
+          <div class="color-info">
+            <div class="color-name">${token}</div>
+            <div class="color-hex">${hexValue}</div>
+          </div>
+        `;
+        colorGrid.appendChild(swatch);
+      });
+    }
+
+    // Inizializza i colori mostrati
+    renderColors();
+  </script>
+
+</body>
+</html>

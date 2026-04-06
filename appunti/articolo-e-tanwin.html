@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Appunto di studio: la differenza tra articolo determinativo e tanwīn in arabo — come capire quando una parola è determinata o indeterminata.">
+  <title>Articolo e tanwīn: quando capisce davvero — Appunti</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .appunto-header {
+      margin-bottom: var(--sp-lg);
+      padding-bottom: var(--sp-md);
+      border-bottom: 1px dashed var(--border);
+    }
+    .appunto-data {
+      font-size: var(--text-sm);
+      color: var(--accent-warm);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: var(--sp-xs);
+      display: block;
+    }
+    .appunto-body {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: 1.9;
+      color: var(--ink);
+    }
+    .appunto-body p {
+      margin-bottom: var(--sp-md);
+    }
+    .appunto-body .ar {
+      font-family: var(--font-ar);
+      font-size: var(--text-ar-lg);
+      color: var(--accent);
+      padding: 0 4px;
+      direction: rtl;
+      display: inline-block;
+    }
+    .appunto-footer {
+      margin-top: var(--sp-xl);
+      padding-top: var(--sp-md);
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+    }
+    .appunto-titolo {
+      font-size: var(--text-2xl);
+      margin-bottom: 0;
+    }
+    .appunto-nav {
+      margin-top: var(--sp-xl);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .appunto-tags-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+    /* Box citazione/riflessione */
+    .citazione {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      padding: var(--sp-md) var(--sp-lg);
+      margin: var(--sp-lg) 0;
+      font-style: italic;
+      color: var(--ink-light);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <label for="search-input" class="visually-hidden">Cerca nel sito</label>
+            <input type="search" id="search-input" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="../index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="../lezioni/index.html" class="sidebar__nav-link">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="../esercizi/index.html" class="sidebar__nav-link">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="../vocabolario/index.html" class="sidebar__nav-link">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link" aria-current="page">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="../risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <article class="appunto-container">
+
+        <header class="appunto-header">
+          <span class="appunto-data">domenica 6 Aprile 2026</span>
+          <h1 class="appunto-titolo">Articolo e tanwīn: il momento in cui ha cominciato ad avere senso</h1>
+        </header>
+
+        <div class="appunto-body">
+
+          <p>Oggi ho finalmente capito — capito davvero, non solo memorizzato — la differenza tra una parola araba determinata e una indeterminata. Il segnale che mi mancava era visivo, prima ancora che grammaticale.</p>
+
+          <p>Guardando <span class="ar" data-tr="kitābun" data-it="un libro">كِتَابٌ</span> e <span class="ar" data-tr="al-kitābu" data-it="il libro">الكِتَابُ</span> affiancate, la cosa che salta all'occhio non è l'articolo — è la <em>tanwīn</em> che sparisce. Quella doppia damma finale <span class="ar" data-tr="-un" data-it="terminazione indeterminata nominativo">ـٌ</span> che avevo sempre visto come una decorazione è in realtà il cuore dell'indeterminatezza. L'arabo non dice «un libro»: dice «libro-un», dove il <em>-un</em> è la marca morfologica.</p>
+
+          <p>Mi ha aiutato pensarla al contrario rispetto all'italiano. In italiano l'articolo è obbligatorio e si toglie per rendere indeterminato (o si sostituisce con «un/una»). In arabo è l'opposto: il nome di base è nudo e ha la nunazione; l'articolo si aggiunge per determinarlo, e aggiungendolo la tanwīn cade automaticamente. Non c'è ambiguità: o c'è l'articolo, o c'è la tanwīn. Mai entrambi.</p>
+
+          <div class="citazione">
+            «Non puoi aggiungere il cappello e tenere già il cappello in testa.» — così me lo sono spiegato. La tanwīn e l'articolo sono due cappelli diversi per la stessa testa: ne porta uno solo alla volta.
+          </div>
+
+          <p>L'altro momento di chiarezza è arrivato con la frase nominale. Leggendo <span class="ar" data-tr="al-waladu ṭālibun" data-it="il bambino è uno studente">الوَلَدُ طَالِبٌ</span>, capivo le parole ma non riuscivo a «sentire» perché una portasse l'articolo e l'altra la tanwīn. Poi ho riletto la regola: soggetto determinato, predicato indeterminato. Ha un senso narrativo preciso — stai dicendo <em>il</em> bambino (qualcuno di specifico) <em>è</em> studente (categoria, non individuo). Se anche il predicato fosse determinato — <span class="ar" data-tr="al-waladu al-ṭālibu" data-it="il bambino [è] lo studente">الوَلَدُ الطَّالِبُ</span> — staresti identificando due entità («il bambino è lo studente [in questione]»), non descrivendo.</p>
+
+          <p>È una finezza che l'italiano non ha nella stessa forma, e probabilmente per questo mi sfuggiva. La grammatica araba usa la morfologia per fare distinzioni che in italiano si fanno con il contesto o con l'intonazione.</p>
+
+          <p>Da ricordare: la prossima volta che leggo un testo e trovo un nome senza articolo e senza tanwīn — per esempio in stato costrutto (<em>iḍāfa</em>) — devo ricordare che quella non è una terza categoria: è un contesto grammaticale che sopprime entrambi. Ma questa è roba per un altro appunto.</p>
+
+        </div>
+
+        <footer class="appunto-footer">
+          <span class="appunto-tags-label">Tags:</span>
+          <div class="card__tags">
+            <span class="tag">Riflessioni</span>
+            <span class="tag">Grammatica</span>
+            <span class="tag">Articolo</span>
+          </div>
+        </footer>
+
+      </article>
+
+      <div class="appunto-nav">
+        <a href="index.html">&larr; Torna all'indice degli appunti</a>
+      </div>
+
+      <footer class="footer">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

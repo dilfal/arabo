@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMPLATE APPUNTO — Materiali Didattici</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/style.css">
+  
+  <style>
+    /* Stili specifici per l'Appunto Narrativo */
+    .appunto-header {
+      margin-bottom: var(--sp-lg);
+      padding-bottom: var(--sp-md);
+      border-bottom: 1px dashed var(--border);
+    }
+    .appunto-data {
+      font-size: var(--text-sm);
+      color: var(--accent-warm);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: var(--sp-xs);
+      display: block;
+    }
+    .appunto-body {
+      font-family: var(--font-body);
+      font-size: var(--text-lg); /* Leggermente più grande per la narrativa */
+      line-height: 1.9;
+      color: var(--ink);
+    }
+    .appunto-body p {
+      margin-bottom: var(--sp-md);
+    }
+    .appunto-body .ar {
+      font-size: var(--text-ar-lg);
+      color: var(--accent);
+      padding: 0 4px;
+    }
+    .appunto-footer {
+      margin-top: var(--sp-xl);
+      padding-top: var(--sp-md);
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <input type="search" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="../index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="../lezioni/index.html" class="sidebar__nav-link">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="../esercizi/index.html" class="sidebar__nav-link">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="../vocabolario/index.html" class="sidebar__nav-link">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link" aria-current="page">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="../risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      
+      <!-- L'appunto ha un header diverso dalle lezioni normali per sembrare più un diario -->
+      <article class="appunto-container">
+        
+        <header class="appunto-header">
+          <span class="appunto-data">lunedì 1 Aprile 2026</span>
+          <h1 style="font-size: var(--text-2xl); margin-bottom: 0;">Titolo della riflessione o dell'appunto</h1>
+        </header>
+
+        <div class="appunto-body">
+          <p>Qui puoi scrivere in maniera discorsiva, stile diario. Ad esempio: <em>Oggi ho riflettuto sulla differenza di pronuncia tra la ta' <span class="ar">ت</span> e la ta' enfatica <span class="ar">ط</span>.</em> Mi sono reso conto che l'arrotondamento della bocca influisce profondamente sulla vocale successiva, trasformando la "a" piatta in una vocale quasi posteriore e arrotondata.</p>
+          <p>Un altro aspetto interessante è...</p>
+        </div>
+
+        <footer class="appunto-footer">
+          <span style="font-size: var(--text-sm); font-weight: 700; color: var(--ink-light);">Tags:</span>
+          <div class="card__tags">
+            <span class="tag">Riflessioni</span>
+            <span class="tag">Fonologia</span>
+          </div>
+        </footer>
+
+      </article>
+
+      <!-- Navigazione Appunti (Opzionale) -->
+      <div style="margin-top: var(--sp-xl);">
+        <a href="index.html" style="font-size: var(--text-sm); font-weight: 700;">&larr; Torna all'indice degli appunti</a>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+  
+</body>
+</html>
