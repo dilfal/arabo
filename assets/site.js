@@ -215,23 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.body.appendChild(tooltipBox);
 
-  const ttStyle = document.createElement('style');
-  ttStyle.textContent = `
-    #dynamic-tooltip::before {
-      content: ''; position: absolute; top: -6px; left: 50%;
-      transform: translateX(-50%); width: 0; height: 0;
-      border-left: 6px solid transparent; border-right: 6px solid transparent;
-      border-bottom: 6px solid var(--border);
-    }
-    #dynamic-tooltip::after {
-      content: ''; position: absolute; top: -5px; left: 50%;
-      transform: translateX(-50%); width: 0; height: 0;
-      border-left: 5px solid transparent; border-right: 5px solid transparent;
-      border-bottom: 5px solid var(--bg-alt);
-    }
-    #dynamic-tooltip.show { display: block; }
-  `;
-  document.head.appendChild(ttStyle);
 
   function showTooltip(el) {
     const tr = el.getAttribute('data-tr');

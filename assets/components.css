@@ -200,6 +200,33 @@
   font-style: italic;
 }
 
+/* ── Mobile: card e sidebar ── */
+@media (max-width: 767px) {
+  /* Sidebar aperta: larghezza limitata per non coprire tutto lo schermo */
+  .sidebar {
+    width: min(280px, 85vw);
+  }
+
+  /* Nav link più alto per touch */
+  .sidebar__nav-link {
+    padding: var(--sp-sm) var(--sp-xs);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Card: padding ridotto */
+  .card {
+    padding: var(--sp-md);
+  }
+
+  /* Titolo arabo nella card più piccolo */
+  .card__title .ar,
+  .card h3 .ar {
+    font-size: var(--text-ar-base);
+  }
+}
+
 /* ── Input ── */
 .input {
   width: 100%;
