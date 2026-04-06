@@ -1,7 +1,7 @@
-# CLAUDE.md
+# CLAUDE.md — Lead Architect Reference
 
-Questo file fornisce contesto e istruzioni per gli assistenti di coding
-che lavorano su questo repository.
+Questo file è il documento ufficiale di architettura, audit e task management.
+Maintainer: Claude (Lead Architect) · Developer: Google Antigravity
 
 ---
 
@@ -9,36 +9,24 @@ che lavorano su questo repository.
 
 **Nome**: Materiali Didattici — Lingua Araba (المَوَادُّ التَّعْلِيمِيَّةُ)
 
-Sito didattico personale per lo studio della lingua araba da zero.
-Contiene alfabeto, lezioni di grammatica, esercizi interattivi, vocabolario
-ricercabile, appunti personali (diario di studio) e risorse esterne.
-
-**Obiettivo principale**: permettere la consultazione facile del materiale
-di studio e l'esercitazione interattiva con soluzioni svelabili.
+Sito didattico personale per lo studio della lingua araba. Contenuto: alfabeto,
+lezioni di grammatica, esercizi interattivi con cloze, vocabolario ricercabile,
+appunti-diario, ricerca globale, flashcard, service worker offline.
 
 ---
 
-## Stack Tecnico
+## Stack Tecnico (invariato, approvato)
 
 | Tecnologia | Uso |
 |-----------|-----|
-| **HTML5 semantico** | Struttura di tutte le pagine (file `.html` statici) |
-| **CSS3 custom properties** | Design system completo, dark/light mode, responsive |
-| **JavaScript vanilla** | Interattività: toggle tema, cloze, tooltip, ricerca, sidebar |
-| **Google Fonts** | Lora (testo italiano), Noto Naskh Arabic (testo arabo), Scheherazade New (fallback) |
-| **Fuse.js** | Ricerca fuzzy nel vocabolario e nel sito (via CDN, ~24KB) |
+| HTML5 semantico | Struttura (file `.html` statici) |
+| CSS3 custom properties | Design system, dark/light, responsive |
+| JavaScript vanilla | Tema, cloze, tooltip, ricerca, sidebar, flashcard |
+| Fuse.js (CDN) | Ricerca fuzzy vocabolario e ricerca globale |
+| Google Fonts | Lora + Noto Naskh Arabic |
+| Service Worker | Cache offline, PWA |
 
-**Nessun framework**, nessun build system, nessun bundler.
-Tutto è self-contained in file HTML statici con CSS e JS condivisi in `assets/`.
-
-### Librerie esterne approvate
-
-| Libreria | Versione/CDN | Scopo |
-|----------|-------------|-------|
-| Fuse.js | `cdn.jsdelivr.net/npm/fuse.js` | Ricerca fuzzy client-side |
-| Google Fonts | via `fonts.googleapis.com` | Lora, Noto Naskh Arabic, Scheherazade New |
-
-**Nessun'altra libreria è permessa** senza approvazione esplicita.
+**Nessun framework, nessun build system.**
 
 ---
 
@@ -46,300 +34,326 @@ Tutto è self-contained in file HTML statici con CSS e JS condivisi in `assets/`
 
 ```
 arabo/
-├── index.html                      ← Homepage / sommario
-├── alfabeto.html                   ← Tabella alfabeto (28 lettere, forme, diacritici)
-├── ricerca.html                    ← Pagina risultati di ricerca
-├── risorse.html                    ← Link a risorse esterne
-│
+├── index.html
+├── alfabeto.html
+├── ricerca.html
+├── risorse.html
+├── sw.js
+├── manifest.json
 ├── lezioni/
-│   ├── index.html                  ← Indice lezioni (card generate da array JS)
+│   ├── index.html
 │   ├── singolare-duale-plurale.html
 │   ├── pronomi-dimostrativi.html
 │   ├── pronomi-personali.html
 │   ├── lam-solare-lunare.html
-│   ├── articolo-determinativo.html
-│   └── ...                         ← espandibile
-│
+│   └── articolo-determinativo.html
 ├── esercizi/
-│   ├── index.html                  ← Indice esercizi (card generate da array JS)
-│   ├── 2026-03-28.html             ← Compito migrato
-│   └── ...                         ← espandibile
-│
+│   ├── index.html
+│   └── 2026-03-28.html
 ├── vocabolario/
-│   ├── index.html                  ← Vocabolario con ricerca live
-│   └── data.js                     ← ★ file dati vocabolario (unico file da modificare)
-│
+│   ├── index.html
+│   ├── data.js
+│   └── flashcard.html
 ├── appunti/
-│   ├── index.html                  ← Indice appunti (diario di studio)
-│   └── ...                         ← espandibile
-│
+│   ├── index.html
+│   └── articolo-e-tanwin.html
 ├── assets/
-│   ├── style.css                   ← Design system condiviso (tokens, layout, componenti)
-│   ├── site.js                     ← Logica condivisa (dark mode, tooltip, cloze, ricerca)
-│   └── sidebar.js                  ← Generazione sidebar + hamburger mobile
-│
-├── templates/
-│   ├── lezione.html                ← Template: copiare per nuove lezioni
-│   ├── esercizio.html              ← Template: copiare per nuovi esercizi
-│   └── appunto.html                ← Template: copiare per nuovi appunti (diario)
-│
-├── plan/                           ← Documentazione di progetto (non pubblicata)
-│   ├── structure.md
-│   ├── content.md
-│   ├── uiux.md
-│   └── todo.md
-│
-└── CLAUDE.md                       ← Questo file
+│   ├── style.css
+│   ├── components.css
+│   ├── site.js
+│   └── sidebar.js
+└── templates/
+    ├── lezione.html
+    ├── esercizio.html
+    └── appunto.html
 ```
-
-### Aggiungere contenuto
-
-**Nuova parola nel vocabolario** → aggiungere oggetto in `vocabolario/data.js`
-
-**Nuova lezione** → copiare `templates/lezione.html`, rinominare in `lezioni/`,
-aggiungere voce nell'array `LEZIONI` dentro `lezioni/index.html`
-
-**Nuovo esercizio** → copiare `templates/esercizio.html`, rinominare in `esercizi/`,
-aggiungere voce nell'array `ESERCIZI` dentro `esercizi/index.html`
-
-**Nuovo appunto** → copiare `templates/appunto.html`, rinominare in `appunti/`,
-aggiungere voce nell'array `APPUNTI` dentro `appunti/index.html`
 
 ---
 
-## Design Tokens
-
-Copiare in `assets/style.css` sotto `:root`.
+## Design Tokens (riferimento)
 
 ```css
-/* ══════════════════════════════════════════════
-   DESIGN TOKENS — Materiali Didattici Arabo
-   ══════════════════════════════════════════════ */
-
 :root {
-  /* ── Colori ── */
-  --bg:                 #faf8f4;
-  --bg-alt:             #f0ece4;
-  --ink:                #2c2c2c;
-  --ink-light:          #5a5a5a;
-  --ink-faint:          #8c8c8c;
-  --accent:             #6b7c5e;    /* verde salvia */
-  --accent-light:       #e8ede4;
-  --accent-warm:        #9a7b5b;    /* marrone sabbioso */
-  --accent-warm-light:  #f2ebe3;
-  --border:             #d5d0c8;
-  --error:              #b05050;
-
-  /* ── Tipografia — scale ── */
-  --text-xs:      0.65rem;
-  --text-sm:      0.80rem;
-  --text-base:    1.00rem;
-  --text-lg:      1.20rem;
-  --text-xl:      1.50rem;
-  --text-2xl:     2.00rem;
-  --text-ar-base: 1.15rem;
-  --text-ar-lg:   1.50rem;
-  --text-ar-xl:   2.00rem;
-  --text-ar-2xl:  2.80rem;
-
-  /* ── Tipografia — famiglie ── */
-  --font-body: 'Lora', serif;
-  --font-ar:   'Noto Naskh Arabic', 'Scheherazade New', serif;
-
-  /* ── Tipografia — altezze riga ── */
-  --lh-body: 1.8;
-  --lh-ar:   2.2;
-
-  /* ── Layout ── */
-  --sidebar-width:  260px;
-  --content-max-w:  780px;
-
-  /* ── Spaziatura ── */
-  --sp-xs: 4px;
-  --sp-sm: 8px;
-  --sp-md: 16px;
-  --sp-lg: 24px;
-  --sp-xl: 40px;
-  --sp-2xl: 64px;
-
-  /* ── Bordi ── */
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-full: 50%;
-
-  /* ── Transizioni ── */
-  --transition-fast:   0.15s ease;
-  --transition-base:   0.2s ease;
-  --transition-slow:   0.3s ease;
-}
-
-[data-theme="dark"] {
-  --bg:                 #1a1a1e;
-  --bg-alt:             #24242a;
-  --ink:                #d8d4cc;
-  --ink-light:          #a8a4a0;
-  --ink-faint:          #787470;
-  --accent:             #8fa07a;
-  --accent-light:       #2a2e28;
-  --accent-warm:        #b8967a;
-  --accent-warm-light:  #2e2a26;
-  --border:             #3a3a40;
-  --error:              #c87070;
+  --bg:#faf8f4; --bg-alt:#f0ece4; --ink:#2c2c2c;
+  --ink-light:#5a5a5a; --ink-faint:#8c8c8c;
+  --accent:#6b7c5e; --accent-light:#e8ede4;
+  --accent-warm:#9a7b5b; --accent-warm-light:#f2ebe3;
+  --border:#d5d0c8; --error:#b05050;
+  --text-xs:.65rem; --text-sm:.80rem; --text-base:1rem;
+  --text-lg:1.20rem; --text-xl:1.50rem; --text-2xl:2rem;
+  --text-ar-base:1.15rem; --text-ar-lg:1.50rem;
+  --text-ar-xl:2rem; --text-ar-2xl:2.80rem;
+  --font-body:'Lora',serif;
+  --font-ar:'Noto Naskh Arabic','Scheherazade New',serif;
+  --sidebar-width:260px; --content-max-w:780px;
+  --sp-xs:4px; --sp-sm:8px; --sp-md:16px;
+  --sp-lg:24px; --sp-xl:40px; --sp-2xl:64px;
+  --radius-sm:3px; --radius-md:6px; --radius-lg:8px;
+  --transition-fast:.15s ease; --transition-base:.2s ease; --transition-slow:.3s ease;
 }
 ```
 
 ---
 
-## Convenzioni
+## Convenzioni (immutabili)
 
-### CSS
+- ❌ Nessun `style="..."` negli HTML
+- ❌ Nessun `element.style.*` nel JS — usare `classList.add/remove`
+- ❌ Nessun colore hardcoded — solo `var(--*)`
+- ❌ Nessun `!important` senza commento esplicativo
+- ❌ Nessuna libreria non approvata (solo Fuse.js e Google Fonts)
+- ✅ Classi BEM-like: `.componente__elemento--modificatore`
+- ✅ Testo arabo: `<span class="ar" lang="ar" data-tr="..." data-it="...">`
+- ✅ Vocalizzazione completa in tutto il testo arabo
+- ✅ Traslitterazione schema ALA-LC
 
-- **Nessun inline style**. Tutti gli stili in `assets/style.css`
-- **Tutti i colori** devono usare variabili CSS (`var(--ink)`, mai `#2c2c2c` diretto)
-- **Tutti i font-size** devono usare le variabili della scala (`var(--text-sm)`, mai `0.8rem` diretto)
-- **Naming classi**: BEM-like in italiano/inglese breve
-  - Componente: `.sidebar`, `.card`, `.tooltip`, `.cloze`, `.ex-box`, `.note-box`
-  - Elemento: `.card__title`, `.card__desc`, `.card__tags`
-  - Modificatore: `.card--active`, `.cloze--open`, `.sidebar--collapsed`
-- **Commenti di sezione** nel CSS:
-  ```css
-  /* ── Sidebar ── */
-  /* ── Card ── */
-  /* ── Tooltip ── */
-  ```
-- **Ordine proprietà**: display/position → box model → tipografia → colori → animazioni
-
-### HTML
-
-- **Semantic tags**: `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`
-- **Un solo `<h1>` per pagina**
-- **Lingua**: `<html lang="it">` per tutte le pagine
-- **Testo arabo**: sempre dentro `<span class="ar" dir="rtl">` con attributi:
-  - `data-tr="traslitterazione ALA-LC"` (sempre)
-  - `data-it="traduzione italiana"` (sempre)
-- **Vocalizzazione**: tutto il testo arabo deve essere **completamente vocalizzato**, senza eccezioni
-- **Traslitterazione**: schema **ALA-LC** in tutto il sito
-- **IDs**: ogni elemento interattivo ha un `id` univoco e descrittivo
-
-### JavaScript
-
-- **Vanilla JS** — nessun framework, nessun jQuery
-- **`const` e `let`** — mai `var`
-- **Event delegation** dove possibile
-- **`DOMContentLoaded`** per inizializzare
-- **`localStorage`** per persistenza tema (chiave: `theme`)
-
-### File naming
-
-- Lezioni: `lezioni/{argomento-kebab-case}.html`
-- Esercizi: `esercizi/{YYYY-MM-DD}.html`
-- Appunti: `appunti/{titolo-kebab-case}.html`
+**Aggiungere contenuto:**
+- Nuova parola → `vocabolario/data.js`
+- Nuova lezione → copia `templates/lezione.html` in `lezioni/`, aggiungi a `LEZIONI[]` in `lezioni/index.html`
+- Nuovo esercizio → copia `templates/esercizio.html` in `esercizi/`, aggiungi a `ESERCIZI[]` in `esercizi/index.html`
+- Nuovo appunto → copia `templates/appunto.html` in `appunti/`, aggiungi a `APPUNTI[]` in `appunti/index.html`
 
 ---
 
-## Componenti Chiave
+## ══ AUDIT — Stato Attuale ══
 
-### Sidebar (`aside.sidebar`)
-- Fissa a sinistra, sfondo `--bg-alt`, larghezza `--sidebar-width`
-- Campo di ricerca 🔍 in cima
-- Voci navigazione con voce attiva evidenziata (`--accent`, bordo sinistro)
-- Sotto-indice auto-generato dai titoli h2/h3 nelle pagine di dettaglio
-- **Mobile < 768px**: collassata, bottone hamburger ☰ in alto a sinistra, overlay
+*Data: 6 Aprile 2026 — Revisore: Claude (Lead Architect)*
 
-### Toggle tema (`.theme-toggle`)
-- `position: fixed; top: 1rem; right: 1rem; z-index: 1000`
-- Solo icona ☀️ (light) / 🌙 (dark), font-size `1.5rem`
-- **Hover**: `transform: scale(1.1)`, transizione `--transition-base`
-- Salva preferenza in `localStorage`
+### ✅ Cosa funziona bene (non toccare)
 
-### Card (`.card`)
-- Bordo sinistro 3px transparent → `--accent` al hover
-- Ombra leggera al hover, transizione `--transition-base`
-- Contiene: titolo arabo + italiano, descrizione, tags
-
-### Cloze (`.cloze`)
-- **Chiuso**: sfondo `--accent-warm-light`, bordo tratteggiato, testo `[...]`, cursore pointer
-- **Aperto** (click): sfondo `--accent-light`, testo risposta, animazione `fadeIn 0.25s`
-
-### Tooltip hover (`.tooltip`)
-- Appare sotto la parola araba al hover (mouse) o tap-hold (mobile)
-- Sfondo `--bg-alt`, bordo `--border`, ombra, freccia triangolare
-- Riga 1: traslitterazione (corsivo, `--ink-faint`)
-- Riga 2: traduzione (`--ink-light`)
-- Animazione: `opacity 0→1`, `translateY -4→0`, 0.15s
-
-### Box esempio (`.ex-box`)
-- Sfondo `--accent-warm-light`, bordo sinistro 3px `--accent-warm`
-- 3 righe: arabo grande → traslitterazione corsiva → traduzione
-
-### Box nota (`.note-box`)
-- Sfondo `--accent-light`, bordo sinistro 3px `--accent`
-- Etichetta "Nota:" grassetto `--accent`
-
-### Tabelle (`.table`)
-- Nessun bordo esterno, bordi interni sottili
-- Header: `--bg-alt`, uppercase, letter-spacing 0.06em
-- Righe alternate (zebra). Celle arabe: `dir="rtl"`, font `--font-ar`
-
-### Tag / Chip (`.tag`)
-- 4px radius, padding 2px 8px, `--text-xs`
-- Hover/attivo: sfondo `--accent-light`, bordo `--accent`
+- Design token system — pulito, consistente, dark mode funzionante
+- Sidebar collassabile: focus trap, keyboard nav, TOC auto-generato
+- Flashcard con flip 3D, filtri, score sessione
+- Cloze con tastiera (←/→/Spazio)
+- Tooltip hover/tap con posizionamento dinamico
+- Service Worker cache-first/network-first differenziato
+- Mobile: sidebar overlay, font scaling, touch targets
+- Fuse.js integrato correttamente in vocabolario e ricerca
+- `vocabolario/data.js` separato (buona separazione dati/presentazione)
+- HTML semantico, aria-label, tabindex corretti
 
 ---
 
-## Milestone Attuale
+### 🔴 Bug critici
 
-**Milestone 3** — Contenuti finali, ottimizzazione, test (IN CORSO)
+**BUG-01 — `@import` fuori posizione in `style.css`**
 
-### Storico Completamenti
-- **Milestone 1**: ✅ Completata (Struttura HTML semantica, CSS base, Design tokens, Componenti base creati)
-- **Milestone 2**: ✅ Completata (JavaScript interattività: toggle tema, TOC, tooltip, cloze, Fuse.js)
-- **Milestone 3 (In corso)**:
-  - ✅ Alfabeto completo (28 lettere + forme) e tabella diacritici (Task 3.1, 3.2)
-  - ✅ Lezioni create: Singolare/Duale/Plurale, Dimostrativi, Personali, Lam Solare/Lunare (Task 3.3, 3.4, 3.5, 3.6)
-  - ✅ Vocabolario ampliato in `data.js` (Task 3.8)
-  - ✅ Lezione articolo determinativo creata (Task 3.7)
-  - ✅ `risorse.html` compilato con risorse reali (Task 3.9)
-  - ✅ Primo appunto diaristico `appunti/articolo-e-tanwin.html` (Task 3.10)
-  - ✅ Test di qualità superati: Responsività, Accessibilità (aria + focus + tastiera), Dark mode, Stampa, Interattività tooltip QA (Task 3.11 - 3.15)
-  - ✅ SEO base: `<meta description>` su tutte le pagine, `<meta name="robots" content="noindex">` su ricerca.html (Task 3.16, 3.17)
-  - ✅ `index.html` aggiornato: intro reale, card cliccabili, ultimi aggiornamenti reali, rimossi inline style (Task 3.19)
+```css
+/* ATTUALE (spec-violating): */
+:root { ... }                    /* ← regola normale */
+@import url('components.css');   /* ← dopo una regola: IGNORATO in parser strict */
+[data-theme="dark"] { ... }
+```
 
-  - ✅ Review finale e bug fix: font corrotto in articolo-determinativo.html, colore hardcoded in lam-solare-lunare.html, script corrotto in esercizi/2026-03-28.html, inline style rimossi (Task 3.18, 3.20)
-
-### Milestone 3 — COMPLETATA ✅
-
-Tutte le 20 task della Milestone 3 sono state completate.
+Il CSS spec richiede che `@import` preceda tutte le regole eccetto `@charset` e
+`@layer`. I browser moderni lo ignorano silenziosamente invece di dare errore,
+ma è comportamento non-spec. Se `components.css` non carica (es. in Safari su
+versioni vecchie, o in CSS preprocessori), tutto il sistema a componenti crolla.
+**Soluzione: spostare `@import` in prima riga.**
 
 ---
 
-## Non Fare
+**BUG-02 — `ricerca.html` GLOBAL_INDEX ha 4 voci hardcoded**
 
-### Librerie e dipendenze
-- ❌ **Non aggiungere librerie** non elencate nello Stack Tecnico (nessun jQuery, Tailwind, Bootstrap, React, ecc.)
-- ❌ **Non usare npm/node** — il sito è statico puro
-- ❌ **Non usare CDN** diversi da quelli approvati (Google Fonts, Fuse.js)
+La ricerca globale promette di trovare contenuto in tutto il sito ma indicizza
+solo 4 pagine con descrizioni parziali. Non trova lezioni reali, non trova
+esercizi, non cerca nel vocabolario. L'interfaccia appare funzionante ma il
+risultato è inutile.
 
-### CSS
-- ❌ **Nessun inline style** (`style="..."`) nei file HTML
-- ❌ **Nessun colore hardcoded** — usare sempre variabili CSS
-- ❌ **Nessun `!important`** salvo necessità documentata
-- ❌ **Non usare Tailwind** o classi utility generiche
-- ❌ **Non usare `px`** per font-size — usare `rem` via le variabili della scala
+---
 
-### HTML
-- ❌ **Non lasciare testo arabo senza vocalizzazione**
-- ❌ **Non omettere `data-tr` e `data-it`** sugli span arabi
-- ❌ **Non usare immagini** per contenuto testuale (lettere, tabelle)
-- ❌ **Non duplicare** la sidebar in ogni file — è generata da `sidebar.js`
+### 🟡 Violazioni convenzioni — Inline styles
 
-### JavaScript
-- ❌ **Non usare `var`**
-- ❌ **Non usare `document.write`**
-- ❌ **Non aggiungere framework** o transpiler
+La convenzione "nessun `style=`" è violata in 6 file:
 
-### Contenuto
-- ❌ **Non usare schemi di traslitterazione** diversi da ALA-LC
-- ❌ **Non mostrare** traslitterazione/traduzione negli esercizi senza interazione (hover o cloze)
-- ❌ **Non creare layout A4** stampabile — la stampa usa il layout normale con Parte 1 + Parte 2
+| File | Violazione |
+|------|-----------|
+| `lezioni/index.html` | `style=` su `<span class="ar">` h1; inline styles nel JS card template (`.card__icon`, `.card__title-it`) |
+| `esercizi/index.html` | Identico a `lezioni/index.html` |
+| `appunti/index.html` | `style=` su `.filter-bar` div; su label span; JS card template; JS filtro usa `btn.style.*` invece di `.tag--active` |
+| `vocabolario/index.html` | `renderTable()` inietta `style=` su ogni `<td>` generato |
+| `ricerca.html` | `style=` su `#main-search-input` |
+| `sidebar.js` | TOC: `a.style.color`, `a.style.paddingLeft`, `a.style.fontSize` |
+
+La classe `.tag--active` è già definita in `components.css` ma non viene usata
+da nessuna pagina (appunti e vocabolario usano ancora `btn.style.*`).
+
+---
+
+### 🟡 Iniezione di stili da JavaScript
+
+**INJ-01 — `site.js` crea un `<style>` tag dinamico per le frecce dei tooltip**
+
+Le regole `#dynamic-tooltip::before/::after` e `#dynamic-tooltip.show` sono
+statiche e predeterminabili — appartengono a `components.css` o `style.css`,
+non a JS.
+
+**INJ-02 — `sidebar.js` setta stili TOC via `element.style.*`**
+
+```js
+a.style.color = 'var(--ink-light)';
+a.style.paddingLeft = '10px';
+a.style.fontSize = 'var(--text-xs)';
+```
+
+Andrebbero classi CSS `.sidebar__toc-link` e `.sidebar__toc-link--h3`.
+
+---
+
+### 🟡 CSS duplicato / isolato
+
+**DUP-01 — Stili tabella in `alfabeto.html` `<style>` locale**
+
+Le classi `.table`, `.table th/td`, `.table-container`, `.ar-cell`, `.translit`,
+`.pronunc`, `.num`, `.legenda` sono definite solo nel `<style>` di `alfabeto.html`.
+La struttura tabella è anche in `vocabolario/index.html`. Andrebbero in `components.css`.
+
+**DUP-02 — `.filter-bar` non è un componente condiviso**
+
+Usata sia in `appunti/index.html` (con inline style) che in `vocabolario/index.html`.
+Non è definita in `components.css`.
+
+---
+
+### 🟢 Debito tecnico minore (bassa priorità, non in scope)
+
+- SW cache name `'arabo-v1'` hardcoded — nessun versioning automatico
+- `risorse.html` non ancora ispezionato
+- Template in `templates/` potrebbero avere inline styles residui
+
+---
+
+## Architettura Target (post-refactoring)
+
+Stack **invariato**. Interventi **chirurgici**:
+
+1. `style.css` → `@import` in prima riga; riceve stili tooltip statici
+2. `components.css` → riceve stili tabella da `alfabeto.html`, classi TOC, `.filter-bar`
+3. Tutti i file HTML/JS → zero `style="..."`, zero `element.style.*` per stato UI
+4. `ricerca.html` → GLOBAL_INDEX completo con tutti i contenuti reali
+5. Filtri attivi → `.tag--active` via `classList.toggle`
+
+---
+
+## Roadmap Refactoring
+
+### Fase 1 — Bug critici CSS
+- [ ] **R-01** Fix `@import` in `style.css` (prima riga)
+- [ ] **R-02** Spostare stili tooltip arrow da `site.js` a `style.css`
+
+### Fase 2 — Eliminazione inline styles
+- [ ] **R-03** Fix `sidebar.js`: TOC links usano classi CSS
+- [ ] **R-04** Fix `lezioni/index.html`: h1 span + JS card template
+- [ ] **R-05** Fix `esercizi/index.html`: h1 span + JS card template
+- [ ] **R-06** Fix `appunti/index.html`: filter-bar, label, JS card, JS filtro → `.tag--active`
+- [ ] **R-07** Fix `vocabolario/index.html`: `renderTable()` usa classi
+- [ ] **R-08** Fix `ricerca.html`: inline style su input
+
+### Fase 3 — Consolidamento CSS
+- [ ] **R-09** Estrarre stili tabella da `alfabeto.html` in `components.css`
+- [ ] **R-10** Aggiungere `.sidebar__toc-link`, `.sidebar__toc-link--h3` in `components.css`
+- [ ] **R-11** Aggiungere `.filter-bar` come componente condiviso in `components.css`
+
+### Fase 4 — Ricerca globale
+- [ ] **R-12** Espandere `GLOBAL_INDEX` in `ricerca.html` con tutti i contenuti reali
+
+---
+
+## Log QA
+
+| Task | Data | Esito | Note |
+|------|------|-------|------|
+| — | — | — | In attesa del primo task |
+
+---
+
+### NEXT TASK FOR ANTIGRAVITY
+
+**Task R-01 + R-02 — Fix architettura CSS (eseguire insieme)**
+
+Questi due interventi modificano file contigui e devono essere atomici.
+
+---
+
+#### Intervento A — Spostare `@import` in `style.css`
+
+**File:** `assets/style.css`
+
+**Stato attuale (righe 1–63 circa):**
+```
+:root { /* tokens */ }
+@import url('components.css');   ← da spostare
+[data-theme="dark"] { ... }
+```
+
+**Stato target:** la riga `@import url('components.css');` deve diventare
+la **prima riga** del file, prima di tutto il resto, incluso il commento banner.
+Se preferisci mantenere il commento banner, la struttura è:
+```
+/* ═══ banner ═══ */
+@import url('components.css');
+:root { ... }
+[data-theme="dark"] { ... }
+```
+
+Non toccare nient'altro nel file.
+
+---
+
+#### Intervento B — Spostare stili tooltip da `site.js` a `style.css`
+
+**File 1 — `assets/site.js`:** rimuovere il seguente blocco intero (dalla prima
+riga alla `document.head.appendChild` inclusa):
+
+```js
+const ttStyle = document.createElement('style');
+ttStyle.textContent = `
+  #dynamic-tooltip::before { ... }
+  #dynamic-tooltip::after { ... }
+  #dynamic-tooltip.show { display: block; }
+`;
+document.head.appendChild(ttStyle);
+```
+
+Non toccare nulla del resto della funzione `showTooltip` / `hideTooltip`.
+
+**File 2 — `assets/style.css`:** aggiungere queste regole **prima** della sezione
+`MOBILE RESPONSIVE`, dopo la sezione `HOME SEARCH`:
+
+```css
+/* ── Tooltip dinamico (frecetta e visibilità) ── */
+#dynamic-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--border);
+}
+#dynamic-tooltip::after {
+  content: '';
+  position: absolute;
+  top: -5px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--bg-alt);
+}
+#dynamic-tooltip.show {
+  display: block;
+}
+```
+
+---
+
+**Verifica che Antigravity deve fare prima di dire "fatto":**
+
+1. Aprire qualsiasi pagina con parole arabe (es. `index.html`)
+2. Hover su una parola araba → tooltip appare con frecetta, animazione fluida
+3. DevTools → Elements → `<head>`: nessun `<style>` iniettato da JS
+4. DevTools → Network → verificare che `components.css` sia nella lista richieste
+
+**Quando finito:** comunicare "Task R-01+R-02 completato" e attendere QA.

@@ -1,6 +1,7 @@
 /* ══════════════════════════════════════════════
    DESIGN TOKENS — Materiali Didattici Arabo
    ══════════════════════════════════════════════ */
+@import url('components.css');
 
 :root {
   /* ── Colori ── */
@@ -59,8 +60,6 @@
   --transition-base:   0.2s ease;
   --transition-slow:   0.3s ease;
 }
-
-@import url('components.css');
 
 [data-theme="dark"] {
   --bg:                 #1a1a1e;
@@ -405,6 +404,103 @@ button:focus-visible,
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
+}
+
+/* ── Tooltip dinamico (frecetta e visibilità) ── */
+#dynamic-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--border);
+}
+#dynamic-tooltip::after {
+  content: '';
+  position: absolute;
+  top: -5px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--bg-alt);
+}
+#dynamic-tooltip.show {
+  display: block;
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE RESPONSIVE (≤ 767px)
+   ══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* ── Tipografia scalata ── */
+  :root {
+    --text-2xl:     1.60rem;   /* h1: 32px → 25.6px */
+    --text-xl:      1.30rem;   /* h2: 24px → 20.8px */
+    --text-ar-2xl:  2.10rem;   /* titolo arabo grande: 44.8px → 33.6px */
+    --text-ar-xl:   1.60rem;
+    --sp-2xl:       48px;      /* riduce spaziatura sezioni grandi */
+  }
+
+  /* ── Main content: spazio per la controls bar fissa (~58px) ── */
+  .main-content {
+    padding-top: 72px;
+  }
+
+  /* ── Page header più compatto ── */
+  .page-header {
+    margin-bottom: var(--sp-xl);
+  }
+
+  /* ── Sezioni meno distanziate ── */
+  section {
+    margin-bottom: var(--sp-xl);
+  }
+
+  /* ── Update list: wrap su schermi stretti ── */
+  .update-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--sp-xs) var(--sp-sm);
+  }
+
+  .update-item__date {
+    width: 100%;  /* va a capo da solo, poi tag e link nella riga sotto */
+    min-width: unset;
+  }
+
+  /* ── Touch targets più grandi (44px raccomandato) ── */
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .ctrl-btn,
+  .controls-bar .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* ── Ricerca homepage: bottone più compatto ── */
+  .home-search-input {
+    padding: var(--sp-sm) var(--sp-md);
+  }
+
+  .home-search-btn {
+    padding: var(--sp-sm) var(--sp-md);
+    font-size: var(--text-xs);
+  }
+
+  /* ── Card grid: forza colonna singola sotto 400px ── */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ══════════════════════════════════════════════
