@@ -136,20 +136,10 @@ arabo/
 
 ### 🔴 Bug critici
 
-**BUG-01 — `@import` fuori posizione in `style.css`**
+**✅ BUG-01 — RISOLTO — `@import` fuori posizione in `style.css`**
 
-```css
-/* ATTUALE (spec-violating): */
-:root { ... }                    /* ← regola normale */
-@import url('components.css');   /* ← dopo una regola: IGNORATO in parser strict */
-[data-theme="dark"] { ... }
-```
-
-Il CSS spec richiede che `@import` preceda tutte le regole eccetto `@charset` e
-`@layer`. I browser moderni lo ignorano silenziosamente invece di dare errore,
-ma è comportamento non-spec. Se `components.css` non carica (es. in Safari su
-versioni vecchie, o in CSS preprocessori), tutto il sistema a componenti crolla.
-**Soluzione: spostare `@import` in prima riga.**
+`@import url('components.css')` è ora riga 4 di `style.css`, subito dopo il
+banner-comment e prima di `:root {}`. Spec-compliant. (R-01, 2026-04-06)
 
 ---
 
