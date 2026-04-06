@@ -154,7 +154,7 @@ risultato è inutile.
 
 ### 🟡 Violazioni convenzioni — Inline styles
 
-La convenzione "nessun `style=`" è violata in 6 file:
+La convenzione "nessun `style=`" è violata nei file seguenti:
 
 | File | Violazione |
 |------|-----------|
@@ -163,7 +163,9 @@ La convenzione "nessun `style=`" è violata in 6 file:
 | `appunti/index.html` | `style=` su `.filter-bar` div; su label span; JS card template; JS filtro usa `btn.style.*` invece di `.tag--active` |
 | `vocabolario/index.html` | `renderTable()` inietta `style=` su ogni `<td>` generato |
 | `ricerca.html` | `style=` su `#main-search-input` |
-| `sidebar.js` | TOC: `a.style.color`, `a.style.paddingLeft`, `a.style.fontSize` |
+| `sidebar.js` | TOC: `a.style.color`, `a.style.paddingLeft`, `a.style.fontSize`, `a.onmouseover/onmouseout`; `tocList.style.cssText`; `overlay.style.cssText`; `overlay.style.visibility/opacity` in open/close; `document.body.style.overflow` |
+| `site.js` | `vBtn.innerHTML` con `style=` su `<span lang="ar">` (riga 42); `tooltipBox.style.cssText` per stili base box (riga 208); `el.style.cursor` e `el.style.borderBottom` nel setup tooltip (righe 261-262); `<div style="...">` nel contenuto HTML iniettato da `showTooltip` (righe 223-224) |
+| `flashcard.html` | `<div style="text-align:center; margin-top:...">` (riga 348) |
 
 La classe `.tag--active` è già definita in `components.css` ma non viene usata
 da nessuna pagina (appunti e vocabolario usano ancora `btn.style.*`).
