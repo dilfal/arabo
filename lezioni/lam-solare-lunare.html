@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lezione di grammatica araba: la lām solare e la lām lunare — come cambia la pronuncia dell'articolo al- in base alla lettera iniziale del nome.">
+  <title>La Lām Solare e la Lām Lunare — Lezioni di Arabo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .box-esempio { background: var(--accent-warm-light); border-left: 3px solid var(--accent-warm); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 10px 14px; margin-bottom: var(--sp-md); }
+    .box-esempio .ar-line { font-family: var(--font-ar); font-size: var(--text-ar-lg); display: block; direction: rtl; }
+    .box-esempio .tr-line { font-size: var(--text-xs); font-style: italic; color: var(--ink-faint); display: block; }
+    .box-esempio .it-line { font-size: var(--text-sm); color: var(--ink-light); display: block; }
+    .box-nota { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 10px 14px; margin-bottom: var(--sp-md); font-size: var(--text-sm); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .box-nota strong { color: var(--accent); }
+    .nav-lezioni { display: flex; justify-content: space-between; margin-top: var(--sp-2xl); padding-top: var(--sp-lg); border-top: 1px solid var(--border); font-weight: 700; }
+    .nav-lezioni a { text-decoration: none; color: var(--accent); }
+    .nav-lezioni a:hover { text-decoration: underline; }
+    .ar-inline { font-family: var(--font-ar); font-size: var(--text-ar-base); direction: rtl; }
+    /* Griglia lettere solari/lunari */
+    .letter-grid {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: var(--sp-md);
+    }
+    .letter-tile {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-ar); font-size: var(--text-ar-lg);
+      color: white; font-weight: 700;
+    }
+    .letter-tile.sun { background-color: var(--accent-warm); }
+    .letter-tile.moon { background-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <label for="search-input" class="visually-hidden">Cerca nel sito</label>
+            <input type="search" id="search-input" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="../index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link" aria-current="page">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="../esercizi/index.html" class="sidebar__nav-link">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="../vocabolario/index.html" class="sidebar__nav-link">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="../appunti/index.html" class="sidebar__nav-link">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="../risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">
+          <span class="ar" lang="ar" style="font-size: var(--text-ar-2xl); display: block;">اللَّامُ الشَّمْسِيَّةُ وَالقَمَرِيَّةُ</span>
+          La lām solare e la lām lunare
+        </h1>
+        <p class="page-header__sub">Come cambia la pronuncia dell'articolo <em>al-</em></p>
+      </header>
+
+      <section>
+        <p>L'articolo determinativo arabo è <span class="ar-inline">الـ</span> (<em>al-</em>, «il/lo/la/i/gli/le»). La pronuncia della lettera <span class="ar-inline">ل</span> (<em>lām</em>) dell'articolo cambia a seconda della lettera iniziale del nome che segue.</p>
+      </section>
+
+      <section>
+        <h2>☀️ La lām solare — <span class="ar-inline">اللَّامُ الشَّمْسِيَّةُ</span></h2>
+        <p>Quando il nome inizia con una delle <strong>14 lettere solari</strong>, la <em>lām</em> dell'articolo <strong>non si pronuncia</strong> e la lettera iniziale del nome viene raddoppiata (porta una shaddah). Le lettere si chiamano «solari» perché la parola <span class="ar-inline">شَمْسٌ</span> (<em>shamsun</em>, «sole») inizia con una lettera solare.</p>
+
+        <div class="letter-grid" aria-label="Le 14 lettere solari">
+          <div class="letter-tile sun">ت</div>
+          <div class="letter-tile sun">ث</div>
+          <div class="letter-tile sun">د</div>
+          <div class="letter-tile sun">ذ</div>
+          <div class="letter-tile sun">ر</div>
+          <div class="letter-tile sun">ز</div>
+          <div class="letter-tile sun">س</div>
+          <div class="letter-tile sun">ش</div>
+          <div class="letter-tile sun">ص</div>
+          <div class="letter-tile sun">ض</div>
+          <div class="letter-tile sun">ط</div>
+          <div class="letter-tile sun">ظ</div>
+          <div class="letter-tile sun">ل</div>
+          <div class="letter-tile sun">ن</div>
+        </div>
+
+        <div class="box-esempio">
+          <span class="ar-line">الشَّمْسُ</span>
+          <span class="tr-line">ash-shamsu (la lām si assimila alla شـ)</span>
+          <span class="it-line">il sole — si scrive <em>al-shamsu</em> ma si legge <em>ash-shamsu</em></span>
+        </div>
+        <div class="box-esempio">
+          <span class="ar-line">النَّهْرُ</span>
+          <span class="tr-line">an-nahru</span>
+          <span class="it-line">il fiume — lām solare (la lettera نـ raddoppia)</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>🌙 La lām lunare — <span class="ar-inline">اللَّامُ القَمَرِيَّةُ</span></h2>
+        <p>Quando il nome inizia con una delle <strong>14 lettere lunari</strong>, la <em>lām</em> <strong>si pronuncia</strong> normalmente. Le lettere si chiamano «lunari» dalla parola <span class="ar-inline">قَمَرٌ</span> (<em>qamarun</em>, «luna»).</p>
+
+        <div class="letter-grid" aria-label="Le 14 lettere lunari">
+          <div class="letter-tile moon">أ</div>
+          <div class="letter-tile moon">ب</div>
+          <div class="letter-tile moon">ج</div>
+          <div class="letter-tile moon">ح</div>
+          <div class="letter-tile moon">خ</div>
+          <div class="letter-tile moon">ع</div>
+          <div class="letter-tile moon">غ</div>
+          <div class="letter-tile moon">ف</div>
+          <div class="letter-tile moon">ق</div>
+          <div class="letter-tile moon">ك</div>
+          <div class="letter-tile moon">م</div>
+          <div class="letter-tile moon">ه</div>
+          <div class="letter-tile moon">و</div>
+          <div class="letter-tile moon">ي</div>
+        </div>
+
+        <div class="box-esempio">
+          <span class="ar-line">القَمَرُ</span>
+          <span class="tr-line">al-qamaru (la lām si pronuncia)</span>
+          <span class="it-line">la luna — lam lunare, si legge esattamente <em>al-qamaru</em></span>
+        </div>
+        <div class="box-esempio">
+          <span class="ar-line">الكِتَابُ</span>
+          <span class="tr-line">al-kitābu</span>
+          <span class="it-line">il libro — lam lunare (la lettera كـ è lunare)</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Regola pratica</h2>
+        <div class="box-nota">
+          <strong>Come riconoscerle:</strong> Tutte e 28 le lettere dell'alfabeto sono divise in due gruppi. Quelle <strong>solari</strong> assimilano il suono della lām. Quelle <strong>lunari</strong> no. Il trucco: pronuncia la lettera iniziale — se il tuo apparato fonatorio «spinge» la lingua nella stessa posizione della lām (denti/alveoli), è solare.
+        </div>
+        <div class="box-nota">
+          <strong>In scrittura:</strong> L'articolo si scrive sempre <span class="ar-inline">الـ</span>. La shaddah sulla lettera iniziale indica visivamente che la lām è solare e la consonante si raddoppia.
+        </div>
+      </section>
+
+      <nav class="nav-lezioni" aria-label="Navigazione tra le lezioni">
+        <a href="pronomi-personali.html">&larr; I pronomi personali staccati</a>
+        <a href="articolo-determinativo.html">L'articolo determinativo &rarr;</a>
+      </nav>
+
+      <footer class="footer">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

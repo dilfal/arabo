@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'alfabeto arabo completo: le 28 lettere con forme isolata, iniziale, mediana e finale, traslitterazione ALA-LC e tabella dei diacritici.">
+  <title>Alfabeto Arabo — Materiali Didattici</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .table-container { overflow-x: auto; margin-bottom: var(--sp-lg); }
+    .table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    .table th, .table td { border: 1px solid var(--border); padding: var(--sp-sm) var(--sp-md); text-align: center; }
+    .table th { background-color: var(--bg-alt); font-size: var(--text-sm); font-weight: 700; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.06em; }
+    .table tbody tr:nth-child(even) { background-color: var(--bg-alt); }
+    .table td.ar-cell { font-family: var(--font-ar); font-size: var(--text-ar-lg); }
+    .table td.name-cell { font-family: var(--font-ar); font-size: var(--text-ar-base); }
+    .table td.translit { font-style: italic; color: var(--ink-faint); }
+    .table td.num { color: var(--ink-faint); font-size: var(--text-sm); width: 30px; }
+    .table td.pronunc { text-align: left; font-size: var(--text-sm); color: var(--ink-light); }
+    .table tr.non-collegabile td { background-color: var(--accent-warm-light); }
+    [data-theme="dark"] .table tr.non-collegabile td { background-color: color-mix(in srgb, var(--accent-warm) 15%, var(--bg)); }
+    .legenda { display: flex; gap: var(--sp-md); font-size: var(--text-sm); margin-bottom: var(--sp-md); flex-wrap: wrap; }
+    .legenda-item { display: flex; align-items: center; gap: var(--sp-xs); }
+    .legenda-color { width: 16px; height: 16px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="ricerca.html" method="GET">
+            <label for="search-input" class="visually-hidden">Cerca nel sito</label>
+            <input type="search" id="search-input" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="alfabeto.html" class="sidebar__nav-link" aria-current="page">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="lezioni/index.html" class="sidebar__nav-link">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="esercizi/index.html" class="sidebar__nav-link">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="vocabolario/index.html" class="sidebar__nav-link">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="appunti/index.html" class="sidebar__nav-link">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">
+          <span class="ar" lang="ar" style="font-size: var(--text-ar-2xl); display: block;">الأَبْجَدِيَّةُ العَرَبِيَّةُ</span>
+          L'alfabeto arabo
+        </h1>
+        <p class="page-header__sub">Le 28 lettere consonantiche, le loro forme e i segni diacritici</p>
+      </header>
+
+      <section class="intro">
+        <p>L'alfabeto arabo è composto da <strong>28 lettere</strong>, tutte consonanti. Le vocali brevi sono espresse attraverso segni diacritici sopra o sotto la lettera. Si legge e si scrive da <strong>destra verso sinistra</strong>. È un alfabeto corsivo: quasi tutte le lettere si legano tra loro, cambiando forma in base alla posizione nella parola.</p>
+      </section>
+
+      <section>
+        <h2>Note sulla scrittura</h2>
+        <ul>
+          <li><strong>Direzione:</strong> da destra verso sinistra (RTL).</li>
+          <li><strong>Forme:</strong> ogni lettera ha fino a 4 forme — isolata, iniziale (inizio parola), mediana, finale.</li>
+          <li><strong>Lettere non collegabili:</strong> <span class="ar" lang="ar">ا د ذ ر ز و</span> non si collegano mai con la lettera successiva (a sinistra). La lettera che segue prende la forma isolata o iniziale.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Le 28 Lettere</h2>
+
+        <div class="legenda">
+          <div class="legenda-item">
+            <div class="legenda-color" style="background: var(--accent-warm-light); border: 1px solid var(--accent-warm);"></div>
+            <span>Lettera non collegabile a sinistra</span>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Isolata</th>
+                <th>Nome</th>
+                <th>ALA-LC</th>
+                <th>Iniziale</th>
+                <th>Mediana</th>
+                <th>Finale</th>
+                <th>Pronuncia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="non-collegabile">
+                <td class="num">1</td>
+                <td class="ar-cell">ا</td>
+                <td class="name-cell">أَلِفٌ</td>
+                <td class="translit">ā / ʾ</td>
+                <td class="ar-cell">ا</td>
+                <td class="ar-cell">ـا</td>
+                <td class="ar-cell">ـا</td>
+                <td class="pronunc">Pausa glottale (hamza) o vocale lunga /ā/</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td class="ar-cell">ب</td>
+                <td class="name-cell">بَاءٌ</td>
+                <td class="translit">b</td>
+                <td class="ar-cell">بـ</td>
+                <td class="ar-cell">ـبـ</td>
+                <td class="ar-cell">ـب</td>
+                <td class="pronunc">Come <em>b</em> in barca</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td class="ar-cell">ت</td>
+                <td class="name-cell">تَاءٌ</td>
+                <td class="translit">t</td>
+                <td class="ar-cell">تـ</td>
+                <td class="ar-cell">ـتـ</td>
+                <td class="ar-cell">ـت</td>
+                <td class="pronunc">Come <em>t</em> in tetto</td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td class="ar-cell">ث</td>
+                <td class="name-cell">ثَاءٌ</td>
+                <td class="translit">th</td>
+                <td class="ar-cell">ثـ</td>
+                <td class="ar-cell">ـثـ</td>
+                <td class="ar-cell">ـث</td>
+                <td class="pronunc">Come <em>th</em> inglese in <em>think</em></td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td class="ar-cell">ج</td>
+                <td class="name-cell">جِيمٌ</td>
+                <td class="translit">j</td>
+                <td class="ar-cell">جـ</td>
+                <td class="ar-cell">ـجـ</td>
+                <td class="ar-cell">ـج</td>
+                <td class="pronunc">Come <em>g</em> in gioco (egiziano) o <em>dj</em> (classico)</td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td class="ar-cell">ح</td>
+                <td class="name-cell">حَاءٌ</td>
+                <td class="translit">ḥ</td>
+                <td class="ar-cell">حـ</td>
+                <td class="ar-cell">ـحـ</td>
+                <td class="ar-cell">ـح</td>
+                <td class="pronunc">H faringale sorda — soffio profondo dalla gola</td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td class="ar-cell">خ</td>
+                <td class="name-cell">خَاءٌ</td>
+                <td class="translit">kh</td>
+                <td class="ar-cell">خـ</td>
+                <td class="ar-cell">ـخـ</td>
+                <td class="ar-cell">ـخ</td>
+                <td class="pronunc">Come <em>ch</em> tedesco in <em>Bach</em></td>
+              </tr>
+              <tr class="non-collegabile">
+                <td class="num">8</td>
+                <td class="ar-cell">د</td>
+                <td class="name-cell">دَالٌ</td>
+                <td class="translit">d</td>
+                <td class="ar-cell">د</td>
+                <td class="ar-cell">ـد</td>
+                <td class="ar-cell">ـد</td>
+                <td class="pronunc">Come <em>d</em> in dado</td>
+              </tr>
+              <tr class="non-collegabile">
+                <td class="num">9</td>
+                <td class="ar-cell">ذ</td>
+                <td class="name-cell">ذَالٌ</td>
+                <td class="translit">dh</td>
+                <td class="ar-cell">ذ</td>
+                <td class="ar-cell">ـذ</td>
+                <td class="ar-cell">ـذ</td>
+                <td class="pronunc">Come <em>th</em> inglese in <em>this</em></td>
+              </tr>
+              <tr class="non-collegabile">
+                <td class="num">10</td>
+                <td class="ar-cell">ر</td>
+                <td class="name-cell">رَاءٌ</td>
+                <td class="translit">r</td>
+                <td class="ar-cell">ر</td>
+                <td class="ar-cell">ـر</td>
+                <td class="ar-cell">ـر</td>
+                <td class="pronunc">R vibrante, simile all'italiano ma più enfatica</td>
+              </tr>
+              <tr class="non-collegabile">
+                <td class="num">11</td>
+                <td class="ar-cell">ز</td>
+                <td class="name-cell">زَايٌ</td>
+                <td class="translit">z</td>
+                <td class="ar-cell">ز</td>
+                <td class="ar-cell">ـز</td>
+                <td class="ar-cell">ـز</td>
+                <td class="pronunc">Come <em>z</em> in zero</td>
+              </tr>
+              <tr>
+                <td class="num">12</td>
+                <td class="ar-cell">س</td>
+                <td class="name-cell">سِينٌ</td>
+                <td class="translit">s</td>
+                <td class="ar-cell">سـ</td>
+                <td class="ar-cell">ـسـ</td>
+                <td class="ar-cell">ـس</td>
+                <td class="pronunc">Come <em>s</em> in sole</td>
+              </tr>
+              <tr>
+                <td class="num">13</td>
+                <td class="ar-cell">ش</td>
+                <td class="name-cell">شِينٌ</td>
+                <td class="translit">sh</td>
+                <td class="ar-cell">شـ</td>
+                <td class="ar-cell">ـشـ</td>
+                <td class="ar-cell">ـش</td>
+                <td class="pronunc">Come <em>sc</em> in scena</td>
+              </tr>
+              <tr>
+                <td class="num">14</td>
+                <td class="ar-cell">ص</td>
+                <td class="name-cell">صَادٌ</td>
+                <td class="translit">ṣ</td>
+                <td class="ar-cell">صـ</td>
+                <td class="ar-cell">ـصـ</td>
+                <td class="ar-cell">ـص</td>
+                <td class="pronunc">S enfatica — lingua abbassata verso la gola</td>
+              </tr>
+              <tr>
+                <td class="num">15</td>
+                <td class="ar-cell">ض</td>
+                <td class="name-cell">ضَادٌ</td>
+                <td class="translit">ḍ</td>
+                <td class="ar-cell">ضـ</td>
+                <td class="ar-cell">ـضـ</td>
+                <td class="ar-cell">ـض</td>
+                <td class="pronunc">D enfatica — tipicamente araba (lettera caratteristica)</td>
+              </tr>
+              <tr>
+                <td class="num">16</td>
+                <td class="ar-cell">ط</td>
+                <td class="name-cell">طَاءٌ</td>
+                <td class="translit">ṭ</td>
+                <td class="ar-cell">طـ</td>
+                <td class="ar-cell">ـطـ</td>
+                <td class="ar-cell">ـط</td>
+                <td class="pronunc">T enfatica — con lingua abbassata verso la gola</td>
+              </tr>
+              <tr>
+                <td class="num">17</td>
+                <td class="ar-cell">ظ</td>
+                <td class="name-cell">ظَاءٌ</td>
+                <td class="translit">ẓ</td>
+                <td class="ar-cell">ظـ</td>
+                <td class="ar-cell">ـظـ</td>
+                <td class="ar-cell">ـظ</td>
+                <td class="pronunc">DH/Z enfatica</td>
+              </tr>
+              <tr>
+                <td class="num">18</td>
+                <td class="ar-cell">ع</td>
+                <td class="name-cell">عَيْنٌ</td>
+                <td class="translit">ʻ</td>
+                <td class="ar-cell">عـ</td>
+                <td class="ar-cell">ـعـ</td>
+                <td class="ar-cell">ـع</td>
+                <td class="pronunc">Costrizione faringale sonora — senza equivalente italiano</td>
+              </tr>
+              <tr>
+                <td class="num">19</td>
+                <td class="ar-cell">غ</td>
+                <td class="name-cell">غَيْنٌ</td>
+                <td class="translit">gh</td>
+                <td class="ar-cell">غـ</td>
+                <td class="ar-cell">ـغـ</td>
+                <td class="ar-cell">ـغ</td>
+                <td class="pronunc">Simile alla R francese (fricativa uvulare sonora)</td>
+              </tr>
+              <tr>
+                <td class="num">20</td>
+                <td class="ar-cell">ف</td>
+                <td class="name-cell">فَاءٌ</td>
+                <td class="translit">f</td>
+                <td class="ar-cell">فـ</td>
+                <td class="ar-cell">ـفـ</td>
+                <td class="ar-cell">ـف</td>
+                <td class="pronunc">Come <em>f</em> in foto</td>
+              </tr>
+              <tr>
+                <td class="num">21</td>
+                <td class="ar-cell">ق</td>
+                <td class="name-cell">قَافٌ</td>
+                <td class="translit">q</td>
+                <td class="ar-cell">قـ</td>
+                <td class="ar-cell">ـقـ</td>
+                <td class="ar-cell">ـق</td>
+                <td class="pronunc">K uvulare — prodotto nella parte posteriore della bocca</td>
+              </tr>
+              <tr>
+                <td class="num">22</td>
+                <td class="ar-cell">ك</td>
+                <td class="name-cell">كَافٌ</td>
+                <td class="translit">k</td>
+                <td class="ar-cell">كـ</td>
+                <td class="ar-cell">ـكـ</td>
+                <td class="ar-cell">ـك</td>
+                <td class="pronunc">Come <em>c</em> in cane</td>
+              </tr>
+              <tr>
+                <td class="num">23</td>
+                <td class="ar-cell">ل</td>
+                <td class="name-cell">لَامٌ</td>
+                <td class="translit">l</td>
+                <td class="ar-cell">لـ</td>
+                <td class="ar-cell">ـلـ</td>
+                <td class="ar-cell">ـل</td>
+                <td class="pronunc">Come <em>l</em> in luna</td>
+              </tr>
+              <tr>
+                <td class="num">24</td>
+                <td class="ar-cell">م</td>
+                <td class="name-cell">مِيمٌ</td>
+                <td class="translit">m</td>
+                <td class="ar-cell">مـ</td>
+                <td class="ar-cell">ـمـ</td>
+                <td class="ar-cell">ـم</td>
+                <td class="pronunc">Come <em>m</em> in mare</td>
+              </tr>
+              <tr>
+                <td class="num">25</td>
+                <td class="ar-cell">ن</td>
+                <td class="name-cell">نُونٌ</td>
+                <td class="translit">n</td>
+                <td class="ar-cell">نـ</td>
+                <td class="ar-cell">ـنـ</td>
+                <td class="ar-cell">ـن</td>
+                <td class="pronunc">Come <em>n</em> in notte</td>
+              </tr>
+              <tr>
+                <td class="num">26</td>
+                <td class="ar-cell">ه</td>
+                <td class="name-cell">هَاءٌ</td>
+                <td class="translit">h</td>
+                <td class="ar-cell">هـ</td>
+                <td class="ar-cell">ـهـ</td>
+                <td class="ar-cell">ـه</td>
+                <td class="pronunc">Come <em>h</em> aspirato in <em>hotel</em></td>
+              </tr>
+              <tr class="non-collegabile">
+                <td class="num">27</td>
+                <td class="ar-cell">و</td>
+                <td class="name-cell">وَاوٌ</td>
+                <td class="translit">w / ū</td>
+                <td class="ar-cell">و</td>
+                <td class="ar-cell">ـو</td>
+                <td class="ar-cell">ـو</td>
+                <td class="pronunc">Consonante /w/ oppure vocale lunga /ū/</td>
+              </tr>
+              <tr>
+                <td class="num">28</td>
+                <td class="ar-cell">ي</td>
+                <td class="name-cell">يَاءٌ</td>
+                <td class="translit">y / ī</td>
+                <td class="ar-cell">يـ</td>
+                <td class="ar-cell">ـيـ</td>
+                <td class="ar-cell">ـي</td>
+                <td class="pronunc">Consonante /y/ oppure vocale lunga /ī/</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Segni Diacritici</h2>
+        <p>I diacritici (<span class="ar" lang="ar">التَّشْكِيلُ</span> — <em>at-tashkīlu</em>) indicano le vocali brevi e altri fenomeni fonetici. Nei testi per principianti e nel Corano sono sempre presenti; nei testi moderni vengono spesso omessi.</p>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Segno</th>
+                <th>Nome</th>
+                <th>ALA-LC</th>
+                <th>Effetto / significato</th>
+                <th>Esempio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ar-cell">بَ</td>
+                <td class="name-cell">فَتْحَةٌ</td>
+                <td class="translit">a</td>
+                <td>Vocale breve /a/</td>
+                <td class="ar-cell">كَ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بُ</td>
+                <td class="name-cell">ضَمَّةٌ</td>
+                <td class="translit">u</td>
+                <td>Vocale breve /u/</td>
+                <td class="ar-cell">كُ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بِ</td>
+                <td class="name-cell">كَسْرَةٌ</td>
+                <td class="translit">i</td>
+                <td>Vocale breve /i/</td>
+                <td class="ar-cell">كِ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بْ</td>
+                <td class="name-cell">سُكُونٌ</td>
+                <td class="translit">—</td>
+                <td>Assenza di vocale (consonante quiescente)</td>
+                <td class="ar-cell">كْ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بّ</td>
+                <td class="name-cell">شَدَّةٌ</td>
+                <td class="translit">bb / tt…</td>
+                <td>Raddoppiamento della consonante (gemminazione)</td>
+                <td class="ar-cell">كّ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بً</td>
+                <td class="name-cell">تَنْوِينٌ بِالفَتْح</td>
+                <td class="translit">-an</td>
+                <td>Nunazione: suffisso /-an/ al caso accusativo (nomi indefiniti)</td>
+                <td class="ar-cell">كِتَابًا</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بٌ</td>
+                <td class="name-cell">تَنْوِينٌ بِالضَّم</td>
+                <td class="translit">-un</td>
+                <td>Nunazione: suffisso /-un/ al caso nominativo (nomi indefiniti)</td>
+                <td class="ar-cell">كِتَابٌ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">بٍ</td>
+                <td class="name-cell">تَنْوِينٌ بِالكَسْر</td>
+                <td class="translit">-in</td>
+                <td>Nunazione: suffisso /-in/ al caso genitivo (nomi indefiniti)</td>
+                <td class="ar-cell">كِتَابٍ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">ة</td>
+                <td class="name-cell">تَاءٌ مَرْبُوطَةٌ</td>
+                <td class="translit">t / h</td>
+                <td>Marca il femminile; si pronuncia /-t-/ prima di suffisso, /-h/ in pausa</td>
+                <td class="ar-cell">مُعَلِّمَةٌ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">أ إ ئ ؤ ء</td>
+                <td class="name-cell">هَمْزَةٌ</td>
+                <td class="translit">ʾ</td>
+                <td>Pausa glottale. Il supporto grafico varia in base alla posizione</td>
+                <td class="ar-cell">أَكَلَ</td>
+              </tr>
+              <tr>
+                <td class="ar-cell">آ</td>
+                <td class="name-cell">مَدَّةٌ</td>
+                <td class="translit">ā</td>
+                <td>Hamza + alif: vocale lunga /ā/ all'inizio di parola</td>
+                <td class="ar-cell">آدَمُ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

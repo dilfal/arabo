@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMPLATE ESERCIZIO — Materiali Didattici</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/style.css">
+  
+  <style>
+    /* Stili specifici per Esercizi */
+    .esercizio-box {
+      margin-bottom: var(--sp-2xl);
+    }
+    .esercizio-box h2 {
+      border-bottom: 2px solid var(--accent-warm);
+      padding-bottom: var(--sp-xs);
+      color: var(--accent-warm);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+    }
+    .esercizio-istruzioni {
+      background-color: var(--bg-alt);
+      padding: var(--sp-sm) var(--sp-md);
+      border-left: 3px solid var(--accent-warm);
+      margin-bottom: var(--sp-md);
+      font-style: italic;
+    }
+    
+    /* Cloze / Spazio vuoto da riempire */
+    .cloze {
+      background-color: var(--accent-warm-light);
+      border: 1px dashed var(--accent-warm);
+      border-radius: 3px;
+      color: var(--accent-warm);
+      padding: 0 4px;
+      cursor: pointer;
+      display: inline-block;
+      min-width: 40px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .cloze.open {
+      background-color: var(--accent-light);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      cursor: default;
+    }
+
+    /* Print Button */
+    .print-btn {
+      position: absolute;
+      top: 1rem;
+      right: 4rem; /* Accanto al theme toggle */
+      z-index: 1000;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      transition: background var(--transition-fast);
+    }
+    .print-btn:hover {
+      background: var(--bg-alt);
+    }
+
+    /* Layout di Stampa */
+    .print-only {
+      display: none;
+    }
+    
+    @media print {
+      body { background: white; }
+      .sidebar, .nav-toggle, .theme-toggle, .print-btn, .footer { display: none !important; }
+      .main-content { margin: 0; padding: 0; max-width: 100%; }
+      .container { display: block; }
+      
+      .print-only { display: block; }
+      .screen-only { display: none; }
+      
+      .page-break { page-break-before: always; }
+      
+      .cloze { border: none; border-bottom: 1px solid black; background: transparent; color: transparent; min-width: 50px; }
+    }
+
+    /* Esempi Esercizi Layout */
+    .row-esercizio {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-md);
+      padding: var(--sp-sm) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row-esercizio:last-child {
+      border-bottom: none;
+    }
+    .row-esercizio__numero {
+      width: 24px;
+      height: 24px;
+      background-color: var(--accent-warm);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .row-esercizio__testo {
+      font-family: var(--font-ar);
+      font-size: var(--text-ar-lg);
+      direction: rtl;
+      flex-grow: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn screen-only" onclick="window.print()">🖨️ Stampa</button>
+  <button class="theme-toggle screen-only" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle screen-only" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    
+    <aside class="sidebar screen-only" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <input type="search" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="../index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="../lezioni/index.html" class="sidebar__nav-link">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link" aria-current="page">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="../vocabolario/index.html" class="sidebar__nav-link">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="../appunti/index.html" class="sidebar__nav-link">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="../risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      
+      <!-- ========================================== -->
+      <!-- PARTE 1 : ESERCIZI                         -->
+      <!-- ========================================== -->
+      <div class="parte-1">
+        <header class="page-header">
+          <h1 class="page-header__title">
+            <span class="ar" lang="ar" style="font-size: var(--text-ar-2xl); display: block;">[TITOLO ARABO ESERCIZIO]</span>
+            [Titolo Esercizio Italiano]
+          </h1>
+          <p class="page-header__sub">[Data] — [Tipo di es. Ripasso / Traduzione]</p>
+        </header>
+
+        <!-- Esercizio Tipo A: Completamento (Cloze) -->
+        <section class="esercizio-box">
+          <h2><span class="ar">١</span> Completamento</h2>
+          <div class="esercizio-istruzioni">
+            Inserisci il pronome adatto al posto dei puntini. <em>(Su schermo: clicca sui puntini per svelare la risposta)</em>
+          </div>
+
+          <div class="row-esercizio">
+            <div class="row-esercizio__numero">1</div>
+            <div class="row-esercizio__testo">
+              <span class="cloze" data-answer="هُوَ">[...]</span> مُعَلِّمٌ
+            </div>
+            <!-- Tooltip / Glossario laterale solo su schermo -->
+            <div class="screen-only" style="font-size: var(--text-sm); color: var(--ink-light); width: 150px;">___ maestro</div>
+          </div>
+          
+          <div class="row-esercizio">
+            <div class="row-esercizio__numero">2</div>
+            <div class="row-esercizio__testo">
+              <span class="cloze" data-answer="هِيَ">[...]</span> طَالِبَةٌ
+            </div>
+            <div class="screen-only" style="font-size: var(--text-sm); color: var(--ink-light); width: 150px;">___ studentessa</div>
+          </div>
+        </section>
+
+        <!-- Aggiungere altre sezioni di esercizi qui... -->
+      </div>
+
+      <!-- ========================================== -->
+      <!-- PARTE 2 : SOLUZIONI (Visibile a schermo e su 2a pag. in stampa) -->
+      <!-- ========================================== -->
+      <div class="parte-2 page-break">
+        <!-- L'header della parte 2 si mostra solo in stampa, o su schermo ben separato -->
+        <header class="page-header print-only">
+          <h1 class="page-header__title">
+            <span class="ar" lang="ar" style="font-size: var(--text-ar-2xl); display: block;">الحُلُولُ</span>
+            Soluzioni ed Esempi
+          </h1>
+        </header>
+        
+        <h2 class="screen-only" style="margin-top: var(--sp-2xl); border-top: 2px dashed var(--border); padding-top: var(--sp-xl);">Soluzioni per la stampa</h2>
+
+        <!-- Ripetizione degli esercizi con soluzioni e note linguistiche -->
+        <section class="esercizio-box">
+          <h2>Soluzioni Esercizio 1</h2>
+          
+          <div style="margin-bottom: var(--sp-md);">
+            <div style="font-family: var(--font-ar); font-size: var(--text-ar-lg); direction: rtl;"><strong>هُوَ</strong> مُعَلِّمٌ</div>
+            <div style="font-size: var(--text-sm); font-style: italic; color: var(--ink-faint);">huwa mu'allimun</div>
+            <div style="font-size: var(--text-sm); color: var(--ink-light);">lui (è un) maestro</div>
+          </div>
+
+          <div style="margin-bottom: var(--sp-md);">
+            <div style="font-family: var(--font-ar); font-size: var(--text-ar-lg); direction: rtl;"><strong>هِيَ</strong> طَالِبَةٌ</div>
+            <div style="font-size: var(--text-sm); font-style: italic; color: var(--ink-faint);">hiya ṭālibatun</div>
+            <div style="font-size: var(--text-sm); color: var(--ink-light);">lei (è una) studentessa</div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="footer screen-only">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+  <script>
+    // JS per il comportamento "Cloze"});
+    });
+  </script>
+</body>
+</html>

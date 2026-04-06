@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocabolario — Materiali Didattici</title>
+  <meta name="description" content="Vocabolario di lingua araba con ricerca live: termini, traslitterazione ALA-LC, categorie grammaticali e radici.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Stili specifici Vocabolario */
+    .filter-bar {
+      display: flex;
+      gap: var(--sp-sm);
+      margin-top: var(--sp-md);
+      margin-bottom: var(--sp-lg);
+      flex-wrap: wrap;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+    }
+    
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+    
+    .table th, .table td {
+      border: 1px solid var(--border);
+      padding: var(--sp-sm) var(--sp-md);
+      text-align: left;
+    }
+    
+    .table th {
+      background-color: var(--bg-alt);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    
+    .table tbody tr:nth-child(even) {
+      background-color: var(--bg-alt);
+    }
+    
+    .col-ar {
+      width: 25%;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <label for="search-input" class="visually-hidden">Cerca nel sito</label>
+            <input type="search" id="search-input" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item">
+            <a href="../index.html" class="sidebar__nav-link">Indice</a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a>
+          </li>
+          
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item">
+            <a href="../lezioni/index.html" class="sidebar__nav-link">Lezioni</a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="../esercizi/index.html" class="sidebar__nav-link">Esercizi</a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="index.html" class="sidebar__nav-link" aria-current="page">Vocabolario</a>
+          </li>
+          
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item">
+            <a href="../appunti/index.html" class="sidebar__nav-link">Appunti</a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="../risorse.html" class="sidebar__nav-link">Risorse</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="page-header">
+        <h1 class="page-header__title">
+          <span class="ar" lang="ar" style="font-size: var(--text-ar-2xl); display: block;">المُفْرَدَاتُ</span>
+          Vocabolario
+        </h1>
+        <p class="page-header__sub">Tutti i termini incontrati, ricercabili e filtrabili.</p>
+      </header>
+
+      <section class="search-section">
+        <!-- Barra di Ricerca (Fuse.js) -->
+        <div class="search-box">
+          <label for="vocab-search" class="visually-hidden">Cerca una parola...</label>
+          <input type="search" id="vocab-search" class="input" placeholder="Cerca in arabo, traslitterazione o italiano..." autocomplete="off">
+        </div>
+
+        <!-- Filtri Interattivi -->
+        <div class="filter-bar" id="filters">
+          <span style="font-size: var(--text-sm); font-weight: 700; color: var(--ink-light); margin-right: var(--sp-sm); align-self: center;">Filtri:</span>
+          <!-- 'tag--active' indicherà lo stato premuto -->
+          <button class="tag filter-btn" data-filter="nomi">Nomi</button>
+          <button class="tag filter-btn" data-filter="verbi">Verbi</button>
+          <button class="tag filter-btn" data-filter="aggettivi">Aggettivi</button>
+          <button class="tag filter-btn" data-filter="particelle">Particelle</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="table-container">
+          <table class="table" id="vocab-table">
+            <thead>
+              <tr>
+                <th class="col-ar">Arabo</th>
+                <th>ALA-LC</th>
+                <th>Italiano</th>
+                <th>Categoria</th>
+                <th>Plurale</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-body">
+              <!-- Righe popolate da JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+  <script src="data.js"></script>
+  <!-- Inclusione Fuse.js tramite CDN per la ricerca avanzata/fuzzy -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tbody = document.getElementById('vocab-body');
+      const searchInput = document.getElementById('vocab-search');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      
+      let currentFilter = null; // Categoria attiva (null = tutte)
+      
+      // Setup Fuse.js
+      const fuseOptions = {
+        keys: ['ar', 'tr', 'it'],
+        threshold: 0.3, // 0.0=match perfetto, 1.0=match su tutto
+        ignoreLocation: true
+      };
+      
+      let fuse = new Fuse(typeof VOCABOLARIO !== 'undefined' ? VOCABOLARIO : [], fuseOptions);
+
+      // Funzione di render tabella
+      function renderTable(dataArray) {
+        tbody.innerHTML = '';
+        if (dataArray.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--ink-faint); font-style: italic;">Nessuna parola trovata.</td></tr>';
+          return;
+        }
+
+        dataArray.forEach(item => {
+          // Quando array arriva da Fuse, l'oggetto è in item.item. Altrimenti in item.
+          const word = item.item || item;
+          
+          let tagClass = 'tag';
+          if(word.categoria === 'nomi') tagClass += ' tag--accent';
+          else if(word.categoria === 'verbi') tagClass += ' tag--red'; // Puoi aggiungere helper styles in M3
+          
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="col-ar ar" lang="ar" style="font-size: var(--text-ar-lg); direction: rtl; text-align: right;">${word.ar}</td>
+            <td style="font-style: italic; color: var(--ink-light);">${word.tr}</td>
+            <td>${word.it}</td>
+            <td><span class="${tagClass}" style="text-transform: capitalize;">${word.categoria}</span></td>
+            <td class="ar" lang="ar" style="font-size: var(--text-ar-base); direction: rtl; text-align: right; border-left: none;">${word.plurale !== '—' ? word.plurale : '<span style="color:var(--ink-faint); font-family:var(--font-body); direction:ltr;">—</span>'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Applicazione incrociata Ricerca + Filtro
+      function updateView() {
+        let results = [];
+        const query = searchInput.value.trim();
+
+        if (query) {
+          results = fuse.search(query).map(res => res.item);
+        } else {
+          results = typeof VOCABOLARIO !== 'undefined' ? VOCABOLARIO : [];
+        }
+
+        if (currentFilter) {
+          results = results.filter(w => w.categoria === currentFilter);
+        }
+
+        renderTable(results);
+      }
+
+      // Event Listeners
+      if (searchInput) {
+        searchInput.addEventListener('input', updateView);
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filterValue = btn.getAttribute('data-filter');
+          
+          if (currentFilter === filterValue) {
+            // Disattiva il filtro se ci si clicca di nuovo
+            currentFilter = null;
+            btn.classList.remove('tag--active');
+            btn.style.boxShadow = 'none';
+          } else {
+            // Cambia filtro
+            currentFilter = filterValue;
+            filterBtns.forEach(b => {
+               b.classList.remove('tag--active');
+               b.style.boxShadow = 'none';
+               b.style.backgroundColor = 'transparent';
+               b.style.color = 'var(--ink)';
+            });
+            btn.classList.add('tag--active');
+            btn.style.backgroundColor = 'var(--accent)';
+            btn.style.color = 'white';
+            btn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+          }
+          updateView();
+        });
+      });
+
+      // Render iniziale
+      updateView();
+    });
+  </script>
+</body>
+</html>

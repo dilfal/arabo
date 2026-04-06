@@ -1,0 +1,170 @@
+/* ══════════════════════════════════════════════
+   COMPONENTS CSS — Materiali Didattici Arabo
+   ══════════════════════════════════════════════ */
+
+/* ── Sidebar & Nav ── */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  padding: var(--sp-lg);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform var(--transition-slow);
+}
+
+.sidebar__search {
+  margin-bottom: var(--sp-lg);
+}
+
+.sidebar__nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar__nav-item {
+  margin-bottom: var(--sp-xs);
+}
+
+.sidebar__nav-link {
+  display: block;
+  padding: var(--sp-sm) 0;
+  color: var(--ink-light);
+  font-size: var(--text-base);
+  transition: all var(--transition-fast);
+  border-left: 3px solid transparent;
+}
+
+.sidebar__nav-link:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  padding-left: var(--sp-sm);
+}
+
+.sidebar__nav-link[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  border-left: 3px solid var(--accent);
+  background-color: var(--accent-light);
+  padding-left: var(--sp-sm);
+}
+
+.sidebar__section-title {
+  margin-top: var(--sp-md);
+  margin-bottom: var(--sp-xs);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+/* ── Card ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--sp-lg);
+  margin-top: var(--sp-lg);
+}
+
+.card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  padding: var(--sp-lg);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none; /* In case it's an <a> */
+}
+
+.card:hover {
+  border-left-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.card__icon {
+  font-size: 1.8rem;
+  margin-bottom: var(--sp-sm);
+}
+
+.card__title-ar {
+  font-family: var(--font-ar);
+  font-size: var(--text-ar-base);
+  margin-bottom: 0;
+  color: var(--ink);
+  display: block;
+}
+
+.card__title-it {
+  font-weight: 700;
+  font-size: var(--text-base);
+  margin-top: calc(-1 * var(--sp-xs));
+  margin-bottom: var(--sp-sm);
+  color: var(--ink);
+  display: block;
+}
+
+.card__desc {
+  font-size: var(--text-sm);
+  color: var(--ink-light);
+  flex: 1;
+}
+
+.card__tags {
+  margin-top: var(--sp-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+
+/* ── Tag / Chip ── */
+.tag {
+  font-size: var(--text-xs);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.tag--accent {
+  color: var(--accent);
+  border-color: var(--accent-light);
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: var(--sp-2xl);
+  padding: var(--sp-xl) 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+
+/* ── Input ── */
+.input {
+  width: 100%;
+  padding: var(--sp-sm) var(--sp-md);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  transition: all var(--transition-fast);
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
