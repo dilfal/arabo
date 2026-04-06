@@ -2,6 +2,36 @@
    COMPONENTS CSS — Materiali Didattici Arabo
    ══════════════════════════════════════════════ */
 
+/* ── Sidebar Brand (iniettato da sidebar.js) ── */
+.sidebar__brand {
+  display: block;
+  text-decoration: none;
+  padding-bottom: var(--sp-md);
+  margin-bottom: var(--sp-md);
+  border-bottom: 1px solid var(--border);
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar__brand:hover { opacity: 0.75; }
+
+.sidebar__brand-ar {
+  font-family: var(--font-ar);
+  font-size: var(--text-ar-lg);
+  color: var(--accent);
+  display: block;
+  direction: rtl;
+  line-height: 1.5;
+}
+
+.sidebar__brand-it {
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  display: block;
+}
+
 /* ── Sidebar & Nav ── */
 .sidebar {
   width: var(--sidebar-width);
@@ -76,17 +106,21 @@
   border-left: 3px solid transparent;
   padding: var(--sp-lg);
   border-radius: var(--radius-md);
-  transition: all var(--transition-base);
+  transition: border-left-color var(--transition-base),
+              box-shadow var(--transition-base),
+              transform var(--transition-base),
+              background-color var(--transition-base);
   display: flex;
   flex-direction: column;
   height: 100%;
-  text-decoration: none; /* In case it's an <a> */
+  text-decoration: none;
 }
 
 .card:hover {
   border-left-color: var(--accent);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+  transform: translateY(-3px);
+  background-color: var(--bg-alt);
 }
 
 .card__icon {
@@ -138,6 +172,21 @@
 .tag--accent {
   color: var(--accent);
   border-color: var(--accent-light);
+}
+
+.tag--active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ── Utility: titolo arabo nel page-header ── */
+.page-header__ar {
+  font-family: var(--font-ar);
+  font-size: var(--text-ar-2xl);
+  display: block;
+  direction: rtl;
+  line-height: var(--lh-ar);
 }
 
 /* ── Footer ── */

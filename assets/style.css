@@ -175,11 +175,13 @@ a:hover {
   }
 }
 
-/* Nav Toggle (Hamburger) & Theme Toggle */
-.nav-toggle, .theme-toggle {
+/* Nav Toggle (Hamburger) */
+.nav-toggle {
   position: fixed;
   top: 1rem;
+  left: 1rem;
   z-index: 1001;
+  display: none;
   background: none;
   border: none;
   cursor: pointer;
@@ -189,16 +191,141 @@ a:hover {
   transition: transform var(--transition-base);
 }
 
-.nav-toggle { display: none; left: 1rem; }
-.theme-toggle { right: 1rem; z-index: 1000; }
-
 @media (max-width: 767px) {
   .nav-toggle { display: flex; }
 }
 
-.theme-toggle:hover {
-  transform: scale(1.1);
+/* Controls Bar — raggruppa theme + tr + vowel toggle */
+.controls-bar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
+
+/* Pulsante tema (dentro la bar, override del vecchio fixed) */
+.controls-bar .theme-toggle,
+.theme-toggle {
+  position: static;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--ink);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  padding: 0;
+}
+
+.controls-bar .theme-toggle:hover,
+.theme-toggle:hover { transform: none; }
+
+/* Pulsanti generici nella bar */
+.ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ink-light);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  padding: 0;
+}
+
+.ctrl-btn:hover,
+.controls-bar .theme-toggle:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.ctrl-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* Separatore verticale nella bar */
+.controls-bar__sep {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+/* ── Traslitterazione nascosta ── */
+body.no-tr .tr-line,
+body.no-tr .sol-tr,
+body.no-tr .tr-cell { display: none; }
+
+/* ── Homepage search ── */
+.home-search-section {
+  margin: var(--sp-xl) 0 var(--sp-2xl);
+}
+
+.home-search-form {
+  display: flex;
+  max-width: 560px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--bg);
+}
+
+.home-search-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.home-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  padding: var(--sp-md) var(--sp-lg);
+  min-width: 0;
+}
+
+.home-search-input:focus { outline: none; }
+.home-search-input::placeholder { color: var(--ink-faint); }
+
+.home-search-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: var(--sp-md) var(--sp-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.home-search-btn:hover { background: var(--accent-warm); }
 
 /* ══════════════════════════════════════════════
    HEADER PAGE

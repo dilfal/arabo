@@ -5,6 +5,26 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+  // --- Brand Header nella Sidebar ---
+  const sidebarNav = document.querySelector('.sidebar__nav');
+  if (sidebarNav) {
+    // Determina il prefisso root dalla voce "Indice" già presente nell'HTML
+    const indiceLink = Array.from(document.querySelectorAll('.sidebar__nav-link'))
+      .find((l) => l.textContent.trim() === 'Indice');
+    const root = indiceLink ? indiceLink.getAttribute('href').replace('index.html', '') : '';
+
+    const brand = document.createElement('a');
+    brand.href = root + 'index.html';
+    brand.className = 'sidebar__brand';
+    brand.setAttribute('aria-label', 'Homepage — Materiali Didattici Arabo');
+    brand.innerHTML = `
+      <span class="sidebar__brand-ar" lang="ar">المَوَادُّ</span>
+      <span class="sidebar__brand-it">Materiali Arabo</span>
+    `;
+    sidebarNav.insertBefore(brand, sidebarNav.firstChild);
+  }
+
   // --- Gestione Hamburger Menu (Mobile) ---
   const navToggle = document.getElementById('nav-toggle');
   const sidebar = document.getElementById('sidebar');

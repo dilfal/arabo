@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Vocabolario — Materiali Didattici</title>
+  <meta name="description" content="Pratica il vocabolario arabo con le flashcard: vedi la parola araba, poi scopri traduzione e traslitterazione.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <style>
+    /* ── Flashcard Page ── */
+
+    .fc-controls-top {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-lg);
+    }
+
+    .fc-score {
+      display: flex;
+      gap: var(--sp-md);
+      font-size: var(--text-sm);
+    }
+
+    .fc-score__n {
+      font-weight: 700;
+    }
+    .fc-score__n--correct { color: var(--accent); }
+    .fc-score__n--wrong   { color: var(--error); }
+
+    .fc-progress {
+      font-size: var(--text-sm);
+      color: var(--ink-faint);
+      margin-left: auto;
+    }
+
+    /* Filtro categoria */
+    .fc-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-sm);
+      align-items: center;
+      margin-bottom: var(--sp-lg);
+    }
+    .fc-filter-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+    .fc-filter-btn {
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+      font-family: var(--font-body);
+    }
+    .fc-filter-btn.tag--active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* Scena e carta flip 3D */
+    .fc-scene {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 480px;
+      height: 260px;
+      margin: 0 auto var(--sp-lg);
+      cursor: pointer;
+    }
+
+    .fc-scene:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-md); }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-xl) var(--sp-lg);
+      gap: var(--sp-sm);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .fc-face--back {
+      transform: rotateY(180deg);
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .fc-card-cat {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--ink-faint);
+    }
+
+    .fc-card-ar {
+      font-family: var(--font-ar);
+      font-size: var(--text-ar-2xl);
+      line-height: var(--lh-ar);
+      direction: rtl;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .fc-card-hint {
+      font-size: var(--text-xs);
+      color: var(--ink-faint);
+      margin-top: var(--sp-xs);
+    }
+
+    .fc-card-it {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .fc-card-tr {
+      font-style: italic;
+      font-size: var(--text-sm);
+      color: var(--ink-faint);
+    }
+
+    .fc-card-plurale {
+      font-size: var(--text-xs);
+      color: var(--ink-faint);
+      direction: rtl;
+      font-family: var(--font-ar);
+    }
+
+    /* Pulsanti azione */
+    .fc-actions {
+      display: flex;
+      gap: var(--sp-md);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-xl);
+      min-height: 42px;
+    }
+
+    .fc-btn {
+      padding: var(--sp-sm) var(--sp-lg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .fc-btn:hover { background: var(--bg-alt); }
+
+    .fc-btn--correct {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .fc-btn--correct:hover { background: var(--accent-light); }
+
+    .fc-btn--wrong {
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .fc-btn--wrong:hover { background: #fbeaea; }
+
+    .fc-btn--primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .fc-btn--primary:hover { background: var(--accent-warm); border-color: var(--accent-warm); }
+
+    .fc-btn--sm {
+      font-size: var(--text-xs);
+      padding: 4px var(--sp-md);
+    }
+
+    /* Schermata fine sessione */
+    .fc-end {
+      display: none;
+      text-align: center;
+      padding: var(--sp-2xl) 0;
+    }
+    .fc-end.visible { display: block; }
+    .fc-end__emoji { font-size: 3rem; margin-bottom: var(--sp-md); }
+    .fc-end__score { font-size: var(--text-lg); margin-bottom: var(--sp-xl); color: var(--ink-light); }
+    .fc-end__score strong { color: var(--accent); font-size: var(--text-2xl); }
+
+    /* Hint tastiera */
+    .fc-keyboard-hint {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--ink-faint);
+      margin-top: var(--sp-sm);
+    }
+    kbd {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1px 5px;
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☀️</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu navigazione">☰</button>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Navigazione principale">
+        <div class="sidebar__search">
+          <form action="../ricerca.html" method="GET">
+            <label for="search-input" class="visually-hidden">Cerca nel sito</label>
+            <input type="search" id="search-input" name="q" placeholder="Cerca..." class="input">
+          </form>
+        </div>
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item"><a href="../index.html" class="sidebar__nav-link">Indice</a></li>
+          <li class="sidebar__nav-item"><a href="../alfabeto.html" class="sidebar__nav-link">Alfabeto</a></li>
+          <li class="sidebar__section-title">Studio</li>
+          <li class="sidebar__nav-item"><a href="../lezioni/index.html" class="sidebar__nav-link">Lezioni</a></li>
+          <li class="sidebar__nav-item"><a href="../esercizi/index.html" class="sidebar__nav-link">Esercizi</a></li>
+          <li class="sidebar__nav-item"><a href="index.html" class="sidebar__nav-link" aria-current="page">Vocabolario</a></li>
+          <li class="sidebar__section-title">Personale</li>
+          <li class="sidebar__nav-item"><a href="../appunti/index.html" class="sidebar__nav-link">Appunti</a></li>
+          <li class="sidebar__nav-item"><a href="../risorse.html" class="sidebar__nav-link">Risorse</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <h1 class="page-header__title">
+          <span class="ar page-header__ar" lang="ar" data-tr="al-biṭāqāt" data-it="le flashcard">البِطَاقَاتُ</span>
+          Flashcard Vocabolario
+        </h1>
+        <p class="page-header__sub">Clicca la carta per girare. Usa <kbd>Spazio</kbd> per girare, <kbd>←</kbd><kbd>→</kbd> per navigare.</p>
+      </header>
+
+      <!-- Filtri categoria -->
+      <div class="fc-filter" id="fc-filter" role="group" aria-label="Filtra per categoria">
+        <span class="fc-filter-label">Categoria:</span>
+        <button class="tag fc-filter-btn tag--active" data-filter="all">Tutte</button>
+        <button class="tag fc-filter-btn" data-filter="nomi">Nomi</button>
+        <button class="tag fc-filter-btn" data-filter="aggettivi">Aggettivi</button>
+        <button class="tag fc-filter-btn" data-filter="pronomi">Pronomi</button>
+        <button class="tag fc-filter-btn" data-filter="particelle">Particelle</button>
+      </div>
+
+      <!-- Controlli superiori: score + progress + shuffle -->
+      <div class="fc-controls-top">
+        <div class="fc-score">
+          <span>Corrette: <strong class="fc-score__n fc-score__n--correct" id="fc-correct-count">0</strong></span>
+          <span>Errori: <strong class="fc-score__n fc-score__n--wrong" id="fc-wrong-count">0</strong></span>
+        </div>
+        <span class="fc-progress" id="fc-progress">0 / 0</span>
+        <button class="fc-btn fc-btn--sm" id="fc-shuffle-btn">↺ Mescola</button>
+      </div>
+
+      <!-- Carta (scena 3D) -->
+      <div class="fc-scene" id="fc-scene" role="button" tabindex="0" aria-label="Flashcard — clicca o premi Spazio per girare">
+        <div class="fc-card" id="fc-card">
+          <!-- Fronte: parola araba -->
+          <div class="fc-face fc-face--front" aria-label="Fronte">
+            <span class="fc-card-cat" id="fc-cat"></span>
+            <div class="fc-card-ar" id="fc-ar" lang="ar"></div>
+            <span class="fc-card-hint">Clicca per vedere la traduzione</span>
+          </div>
+          <!-- Retro: traduzione + traslitterazione -->
+          <div class="fc-face fc-face--back" aria-label="Retro">
+            <div class="fc-card-it" id="fc-it"></div>
+            <div class="fc-card-tr" id="fc-tr"></div>
+            <div class="fc-card-plurale" id="fc-plurale"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="fc-keyboard-hint" id="fc-kb-hint">
+        <kbd>Spazio</kbd> girare &nbsp;·&nbsp; <kbd>←</kbd> indietro &nbsp;·&nbsp; <kbd>→</kbd> avanti
+      </p>
+
+      <!-- Pulsanti risposta (visibili dopo flip) -->
+      <div class="fc-actions" id="fc-actions">
+        <!-- Popolato dinamicamente -->
+      </div>
+
+      <!-- Schermata fine sessione -->
+      <div class="fc-end" id="fc-end" aria-live="polite">
+        <div class="fc-end__emoji">🎉</div>
+        <h2>Sessione completata!</h2>
+        <p class="fc-end__score">
+          Corrette: <strong id="fc-end-correct">0</strong> su <strong id="fc-end-total">0</strong>
+        </p>
+        <button class="fc-btn fc-btn--primary" id="fc-restart-btn">Ricomincia ↺</button>
+      </div>
+
+      <div style="text-align:center; margin-top:var(--sp-xl);">
+        <a href="index.html">← Torna al vocabolario</a>
+      </div>
+
+      <footer class="footer">
+        <p>Progetto didattico per lo studio della lingua araba — 2026</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/site.js"></script>
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof VOCABOLARIO === 'undefined') return;
+
+      const DIACRITICS_RE = /[\u064B-\u065F\u0670]/g;
+
+      // ── Stato ──
+      let deck = [];          // carte della sessione corrente
+      let currentIdx = 0;
+      let isFlipped = false;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let currentFilter = 'all';
+
+      // ── DOM ──
+      const scene      = document.getElementById('fc-scene');
+      const card       = document.getElementById('fc-card');
+      const catEl      = document.getElementById('fc-cat');
+      const arEl       = document.getElementById('fc-ar');
+      const itEl       = document.getElementById('fc-it');
+      const trEl       = document.getElementById('fc-tr');
+      const pluraleEl  = document.getElementById('fc-plurale');
+      const progressEl = document.getElementById('fc-progress');
+      const correctEl  = document.getElementById('fc-correct-count');
+      const wrongEl    = document.getElementById('fc-wrong-count');
+      const actionsEl  = document.getElementById('fc-actions');
+      const endEl      = document.getElementById('fc-end');
+      const endCorrect = document.getElementById('fc-end-correct');
+      const endTotal   = document.getElementById('fc-end-total');
+      const shuffleBtn = document.getElementById('fc-shuffle-btn');
+      const restartBtn = document.getElementById('fc-restart-btn');
+      const filterBtns = document.querySelectorAll('.fc-filter-btn');
+      const kbHint     = document.getElementById('fc-kb-hint');
+
+      // ── Utilità ──
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function stripVowels(s) {
+        return document.body.classList.contains('no-vowels') ? s.replace(DIACRITICS_RE, '') : s;
+      }
+
+      // ── Costruisce mazzo filtrato ──
+      function buildDeck() {
+        const base = currentFilter === 'all'
+          ? VOCABOLARIO
+          : VOCABOLARIO.filter((w) => w.categoria === currentFilter);
+        deck = shuffle(base);
+        currentIdx = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        isFlipped = false;
+        card.classList.remove('flipped');
+        endEl.classList.remove('visible');
+        scene.style.display = '';
+        kbHint.style.display = '';
+        actionsEl.innerHTML = '';
+        updateScore();
+        showCard();
+      }
+
+      // ── Visualizza carta corrente ──
+      function showCard() {
+        if (currentIdx >= deck.length) {
+          showEnd();
+          return;
+        }
+        const w = deck[currentIdx];
+        catEl.textContent = w.categoria;
+        arEl.textContent = stripVowels(w.ar);
+        itEl.textContent = w.it;
+        trEl.textContent = w.tr;
+        pluraleEl.textContent = (w.plurale && w.plurale !== '—') ? `pl: ${stripVowels(w.plurale)}` : '';
+
+        card.classList.remove('flipped');
+        isFlipped = false;
+        actionsEl.innerHTML = '';
+        progressEl.textContent = `${currentIdx + 1} / ${deck.length}`;
+        scene.setAttribute('aria-label', 'Flashcard — clicca o premi Spazio per girare');
+      }
+
+      // ── Gira la carta ──
+      function flipCard() {
+        if (isFlipped) return;
+        isFlipped = true;
+        card.classList.add('flipped');
+        scene.setAttribute('aria-label', 'Carta girata — valuta la tua risposta');
+
+        // Mostra pulsanti risposta
+        actionsEl.innerHTML = '';
+        const wrongBtn = document.createElement('button');
+        wrongBtn.className = 'fc-btn fc-btn--wrong';
+        wrongBtn.textContent = '✗ Non sapevo';
+        wrongBtn.addEventListener('click', () => recordAnswer(false));
+
+        const correctBtn = document.createElement('button');
+        correctBtn.className = 'fc-btn fc-btn--correct';
+        correctBtn.textContent = '✓ Sapevo';
+        correctBtn.addEventListener('click', () => recordAnswer(true));
+
+        actionsEl.appendChild(wrongBtn);
+        actionsEl.appendChild(correctBtn);
+        wrongBtn.focus();
+      }
+
+      // ── Registra risposta e avanza ──
+      function recordAnswer(correct) {
+        if (correct) {
+          correctCount++;
+          correctEl.textContent = correctCount;
+        } else {
+          wrongCount++;
+          wrongEl.textContent = wrongCount;
+        }
+        currentIdx++;
+        showCard();
+      }
+
+      // ── Aggiorna contatori ──
+      function updateScore() {
+        correctEl.textContent = correctCount;
+        wrongEl.textContent = wrongCount;
+      }
+
+      // ── Fine sessione ──
+      function showEnd() {
+        scene.style.display = 'none';
+        kbHint.style.display = 'none';
+        actionsEl.innerHTML = '';
+        endCorrect.textContent = correctCount;
+        endTotal.textContent = deck.length;
+        endEl.classList.add('visible');
+      }
+
+      // ── Event listeners ──
+      scene.addEventListener('click', flipCard);
+
+      scene.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (isFlipped) recordAnswer(true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (isFlipped) recordAnswer(false);
+        }
+      });
+
+      shuffleBtn.addEventListener('click', buildDeck);
+
+      restartBtn.addEventListener('click', buildDeck);
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('tag--active'));
+          btn.classList.add('tag--active');
+          currentFilter = btn.dataset.filter;
+          buildDeck();
+        });
+      });
+
+      // ── Avvio ──
+      buildDeck();
+    });
+  </script>
+</body>
+</html>

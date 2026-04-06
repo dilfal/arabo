@@ -15,37 +15,10 @@
   <link rel="stylesheet" href="assets/style.css">
   <style>
     /* ── Homepage ── */
-    .home-title-ar {
-      font-size: var(--text-ar-2xl);
-      display: block;
-    }
-
     .card-grid a.card {
       display: block;
       text-decoration: none;
       color: inherit;
-    }
-
-    .update-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .update-item {
-      display: flex;
-      align-items: baseline;
-      gap: var(--sp-sm);
-      padding: var(--sp-sm) 0;
-      border-bottom: 1px solid var(--border);
-      font-size: var(--text-sm);
-    }
-    .update-item:last-child {
-      border-bottom: none;
-    }
-    .update-item__date {
-      color: var(--ink-faint);
-      white-space: nowrap;
-      min-width: 6.5rem;
     }
     .update-item__tag {
       display: inline-block;
@@ -130,7 +103,7 @@
 
       <header class="page-header">
         <h1 class="page-header__title">
-          <span class="ar home-title-ar" lang="ar" data-tr="al-mawāddu at-taʻlīmiyyah" data-it="i materiali didattici">المَوَادُّ التَّعْلِيمِيَّةُ</span>
+          <span class="ar page-header__ar" lang="ar" data-tr="al-mawāddu at-taʻlīmiyyah" data-it="i materiali didattici">المَوَادُّ التَّعْلِيمِيَّةُ</span>
           Materiali Didattici — Lingua Araba
         </h1>
         <p class="page-header__sub">Raccolta personale per lo studio dell'arabo da zero</p>
@@ -138,8 +111,19 @@
 
       <section id="introduzione">
         <h2>Benvenuti</h2>
-        <p>Questo sito raccoglie i materiali che uso per studiare l'arabo classico e moderno standard. Trovi l'alfabeto con tutte le forme delle lettere, lezioni di grammatica con esempi e tabelle, esercizi tratti dai compiti con soluzioni interattive, un vocabolario ricercabile e appunti personali sul mio percorso di studio.</p>
-        <p>Tutto il testo arabo è completamente vocalizzato e accompagnato da traslitterazione secondo lo schema ALA-LC. Passa il mouse sulle parole arabe per vedere traslitterazione e traduzione.</p>
+        <p class="intro">Questo sito raccoglie i materiali che uso per studiare l'arabo classico e moderno standard. Trovi l'alfabeto, lezioni di grammatica, esercizi con soluzioni interattive, un vocabolario ricercabile e appunti personali sul mio percorso di studio.</p>
+        <p class="intro">Tutto il testo arabo è completamente vocalizzato e accompagnato da traslitterazione ALA-LC. Passa il mouse sulle parole arabe per vedere traslitterazione e traduzione.</p>
+      </section>
+
+      <section id="cerca" class="home-search-section">
+        <form class="home-search-form" action="ricerca.html" method="GET" role="search">
+          <label for="home-search-input" class="visually-hidden">Cerca nel sito</label>
+          <input type="search" id="home-search-input" name="q"
+                 class="home-search-input"
+                 placeholder="Cerca: lezioni, vocaboli, esercizi, appunti…"
+                 autocomplete="off">
+          <button type="submit" class="home-search-btn">Cerca →</button>
+        </form>
       </section>
 
       <section id="sezioni">
