@@ -3,7 +3,7 @@
  * Strategia: Cache-first per asset statici, network-first per HTML.
  */
 
-const CACHE_NAME = 'arabo-v1';
+const CACHE_NAME = 'arabo-v2';
 
 const PRECACHE_ASSETS = [
   '/',
